@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أولاد النيل للشحن والسفريات × عبدونتود | حجز التذاكر والشحن</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    if (typeof window.tailwind !== 'undefined') {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              obsidian: '#090D16',
+              surface: '#111827',
+              card: '#111827',
+              gold: {
+                light: '#7DD3FC',
+                DEFAULT: '#38BDF8',
+                dark: '#0284C7'
+              }
+            },
+            fontFamily: {
+              sans: ['Cairo', 'sans-serif'],
+              calligraphy: ['Cairo', 'sans-serif']
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+    :root {
+      --page-font: #F8FAFC;
+      --page-bg: #090D16;
+    }
+
+    body {
+      background-color: #071A14;
+      color: #F8FAFC;
+      font-family: 'Cairo', sans-serif;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(234, 179, 8, 0.16), transparent 65%),
+        radial-gradient(ellipse 50% 35% at 90% 25%, rgba(16, 185, 129, 0.12), transparent 60%);
+      overflow-x: hidden;
+    }
+
+    .gold-text {
+      color: #EAB308;
+      background: none;
+      -webkit-text-fill-color: #EAB308;
+    }
+
+    .gold-btn {
+      background: #EAB308;
+      color: #071A14;
+      border-radius: 12px;
+      font-weight: 900;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .gold-btn:hover {
+      background: #FACC15;
+      transform: translateY(-1px);
+    }
+
+    .glass-card {
+      background: rgba(11, 31, 25, 0.86);
+      border: 1px solid rgba(234, 179, 8, 0.22);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+    }
+
+    .input-luxury {
+      background: #071A14;
+      border: 1px solid rgba(234, 179, 8, 0.32);
+      color: #F8FAFC;
+      border-radius: 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-luxury:focus {
+      outline: none;
+      border-color: #EAB308;
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.18);
+    }
+
+    .service-card-btn.active {
+      background: rgba(234, 179, 8, 0.14);
+      border-color: #EAB308;
+    }
+
+    .gold-text {
+      color: #38BDF8;
+      background: none;
+      -webkit-text-fill-color: #38BDF8;
+    }
+
+    .gold-btn {
+      background: #38BDF8;
+      color: #090D16;
+      border-radius: 12px;
+      font-weight: 900;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .gold-btn:hover {
+      background: #7DD3FC;
+      transform: translateY(-1px);
+    }
+
+    .glass-card {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+    }
+
+    .input-luxury {
+      background: #090D16;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #F8FAFC;
+      border-radius: 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-luxury:focus {
+      outline: none;
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    .service-card-btn.active {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: #38BDF8;
+    }
+
+    body.royal-theme-active .glass-card {
+      background: color-mix(in srgb, var(--page-bg) 86%, #ffffff 14%);
+      border-color: color-mix(in srgb, var(--accent-color, #38BDF8) 38%, transparent);
+    }
+
+    body.royal-theme-active .input-luxury {
+      background: color-mix(in srgb, var(--page-bg) 92%, #000000 8%);
+      color: var(--page-font);
+      border-color: color-mix(in srgb, var(--accent-color, #38BDF8) 40%, transparent);
+    }
+
+    body.royal-theme-active .gold-text {
+      color: var(--accent-color, #38BDF8);
+      -webkit-text-fill-color: var(--accent-color, #38BDF8);
+    }
+
+    body.royal-theme-active .gold-btn {
+      background: var(--accent-color, #38BDF8);
+      color: var(--page-bg);
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+
+    .ticker-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .ticker-content {
+      display: inline-flex;
+      gap: 3rem;
+      animation: tickerScroll 34s linear infinite;
+    }
+
+    .ticker-wrap:hover .ticker-content {
+      animation-play-state: paused;
+    }
+
+    .barcode-strip {
+      height: 52px;
+      background: repeating-linear-gradient(
+        90deg,
+        #111 0px, #111 2px,
+        transparent 2px, transparent 5px,
+        #111 5px, #111 9px,
+        transparent 9px, transparent 11px,
+        #111 11px, #111 12px,
+        transparent 12px, transparent 15px,
+        #111 15px, #111 18px,
+        transparent 18px, transparent 22px
+      );
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm; }
+      body { background: #ffffff !important; color: #111111 !important; }
+      body * { visibility: hidden !important; }
+      #printable-ticket, #printable-ticket * { visibility: visible !important; }
+      #printable-ticket {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        border: 2px solid #0284C7 !important;
+        background: #ffffff !important;
+        color: #111111 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] hidden px-5 py-3 rounded-xl bg-slate-900 border border-sky-400 text-sky-200 shadow-2xl text-sm font-bold items-center gap-2 no-print">
+    <span id="toast-icon">✔</span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Editable announcement ticker -->
+  <div class="bg-sky-500/10 text-sky-200 py-2 border-b border-sky-400/20 ticker-wrap font-semibold text-xs sm:text-sm no-print">
+    <div id="ticker-track" class="ticker-content"></div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="sticky top-0 z-40 bg-[#090D16]/90 backdrop-blur-xl border-b border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-400/40 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 100 100" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="14" width="72" height="72" rx="20" fill="none" stroke="#38BDF8" stroke-width="4" />
+            <path d="M24 68 Q37 59 50 68 T76 68" fill="none" stroke="#7DD3FC" stroke-width="4" stroke-linecap="round" />
+            <rect x="29" y="33" width="42" height="21" rx="5" fill="#38BDF8" />
+            <rect x="35" y="38" width="11" height="7" rx="1.5" fill="#090D16" />
+            <rect x="52" y="38" width="13" height="7" rx="1.5" fill="#090D16" />
+          </svg>
+        </div>
+        <div class="hidden sm:flex items-center gap-1.5 bg-slate-900/90 border border-slate-700/80 rounded-xl px-2.5 py-1.5 shrink-0" title="مصر ⇄ السودان">
+          <svg viewBox="0 0 36 24" class="w-7 h-5 rounded-[3px] shadow-sm shrink-0" aria-label="علم مصر" role="img">
+            <rect width="36" height="8" y="0" fill="#CE1126" />
+            <rect width="36" height="8" y="8" fill="#FFFFFF" />
+            <rect width="36" height="8" y="16" fill="#000000" />
+            <circle cx="18" cy="12" r="2.2" fill="#C09300" />
+          </svg>
+          <span class="text-[10px] font-black text-sky-300">⇄</span>
+          <svg viewBox="0 0 36 24" class="w-7 h-5 rounded-[3px] shadow-sm shrink-0" aria-label="علم السودان" role="img">
+            <rect width="36" height="8" y="0" fill="#D21034" />
+            <rect width="36" height="8" y="8" fill="#FFFFFF" />
+            <rect width="36" height="8" y="16" fill="#000000" />
+            <polygon points="0,0 14,12 0,24" fill="#007229" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-sans text-xl sm:text-2xl font-black text-white leading-tight tracking-normal">
+              أولاد النيل للشحن والسفريات
+            </h1>
+            <span class="inline-flex items-center gap-1 bg-slate-900/90 border border-slate-700/80 rounded-lg px-2 py-1" title="مصر ⇄ السودان">
+              <svg viewBox="0 0 36 24" class="w-6 h-4 rounded-[2px] shrink-0" aria-label="علم مصر" role="img">
+                <rect width="36" height="8" y="0" fill="#CE1126" />
+                <rect width="36" height="8" y="8" fill="#FFFFFF" />
+                <rect width="36" height="8" y="16" fill="#000000" />
+                <circle cx="18" cy="12" r="2.2" fill="#C09300" />
+              </svg>
+              <svg viewBox="0 0 36 24" class="w-6 h-4 rounded-[2px] shrink-0" aria-label="علم السودان" role="img">
+                <rect width="36" height="8" y="0" fill="#D21034" />
+                <rect width="36" height="8" y="8" fill="#FFFFFF" />
+                <rect width="36" height="8" y="16" fill="#000000" />
+                <polygon points="0,0 14,12 0,24" fill="#007229" />
+              </svg>
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">
+            الوكيل الرسمي في السودان: <span class="text-sky-300 font-bold">عبدونتود للخدمات اللوجستية والنقل المشترك</span>
+          </p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <a href="#services-section" onclick="activateService('tickets')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">التذاكر</a>
+        <a href="#services-section" onclick="activateService('express')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">الشحن السريع</a>
+        <a href="#services-section" onclick="activateService('security')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">الموافقات</a>
+        <a href="#services-section" onclick="activateService('furniture')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">الأثاث</a>
+        <a href="#shipping-prices" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">الأسعار</a>
+        <a href="#articles-profile" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">المقالات</a>
+
+        <div id="header-social-wrap" class="relative">
+          <button id="header-social-btn" type="button" aria-expanded="false" aria-controls="header-social-popover" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/80 border border-slate-700 text-slate-200 hover:border-sky-400/50 transition">
+            تواصل اجتماعي
+          </button>
+          <div id="header-social-popover" class="hidden flex-col gap-1.5 glass-card p-2.5 shadow-2xl absolute left-0 top-full mt-2 min-w-[180px] z-50">
+            <a href="https://wa.me/201156918664" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-emerald-500/15 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25">واتساب (01156918664)</a>
+            <a href="https://www.facebook.com/share/1cUTBqLxD6/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-sky-500/15 text-sky-300 text-xs font-bold hover:bg-sky-500/25">فيسبوك</a>
+            <a href="https://www.instagram.com/travel992026?hvrq=bGt6dHlsMXo4Mzc3" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-pink-500/15 text-pink-300 text-xs font-bold hover:bg-pink-500/25">إنستغرام</a>
+            <a href="#footer-locations" onclick="closeAllSocialPopovers()" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold hover:bg-slate-700">خرائط المكاتب</a>
+          </div>
+        </div>
+        <button id="lang-toggle-btn" type="button" data-i18n="langBtn" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-black bg-slate-900 border border-sky-400/50 text-sky-300 hover:bg-sky-500/15 transition">
+          EN
+        </button>
+        <button id="open-admin-btn" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-500/15 border border-sky-400/40 text-sky-300 hover:bg-sky-500/25 transition">
+          لوحة التحكم
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 space-y-16 no-print">
+
+    <!-- Clean Modern Hero with Visual Corridor Illustration -->
+    <section class="relative glass-card p-8 sm:p-12 overflow-hidden">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5 text-right">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-bold">
+            <span class="inline-flex items-center gap-1.5">
+              <svg viewBox="0 0 36 24" class="w-6 h-4 rounded-[2px] inline-block" aria-label="علم مصر" role="img">
+                <rect width="36" height="8" y="0" fill="#CE1126" />
+                <rect width="36" height="8" y="8" fill="#FFFFFF" />
+                <rect width="36" height="8" y="16" fill="#000000" />
+                <circle cx="18" cy="12" r="2.2" fill="#C09300" />
+              </svg>
+              <span>مصر</span>
+            </span>
+            <span>⇄</span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg viewBox="0 0 36 24" class="w-6 h-4 rounded-[2px] inline-block" aria-label="علم السودان" role="img">
+                <rect width="36" height="8" y="0" fill="#D21034" />
+                <rect width="36" height="8" y="8" fill="#FFFFFF" />
+                <rect width="36" height="8" y="16" fill="#000000" />
+                <polygon points="0,0 14,12 0,24" fill="#007229" />
+              </svg>
+              <span>السودان</span>
+            </span>
+            <span>•</span>
+            <span>18 مدينة سودانية</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+            رحلات منظمة وشحن موثوق <span class="gold-text">بمعايير حديثة</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
+            بالتضامن مع الوكيل الرسمي في السودان <strong class="text-white">شركة عبدونتود للخدمات اللوجستية والنقل المشترك</strong>: حجز تذاكر السفر، شحن سريع بالباص (7 إلى 10 أيام بحسب مدة التخليص)، إنهاء الموافقات الأمنية، وفك وتغليف ونقل الأثاث من الباب إلى الباب.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#services-section" onclick="activateService('tickets')" class="gold-btn px-7 py-3 text-sm">احجز تذكرتك الآن</a>
+            <button type="button" onclick="openBookingModal('tickets')" class="px-6 py-3 rounded-xl font-bold text-sm bg-slate-800 border border-slate-700 text-white hover:border-sky-400/50 transition">
+              نافذة حجز فورية
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-3">
+          <div class="rounded-2xl bg-[#090D16] border border-sky-400/25 p-3 overflow-hidden">
+            <img id="hero-illustration-img" alt="مسار مصر والسودان - أولاد النيل للشحن والسفريات" class="w-full h-auto rounded-xl object-cover" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-[#090D16] border border-slate-800 p-4">
+              <div class="text-2xl font-black text-sky-400">18</div>
+              <div class="text-xs text-slate-400 mt-1">مدينة سودانية</div>
+            </div>
+            <div class="rounded-2xl bg-[#090D16] border border-slate-800 p-4">
+              <div class="text-2xl font-black text-sky-400">7–10</div>
+              <div class="text-xs text-slate-400 mt-1">أيام شحن سريع</div>
+            </div>
+            <a href="#articles-profile" class="rounded-2xl bg-[#090D16] border border-sky-400/35 hover:border-sky-400 p-4 col-span-2 flex items-center justify-between transition">
+              <div>
+                <div class="text-sm font-black text-sky-300">مقالات • عبدونتود</div>
+                <div class="text-xs text-slate-400">اقرأ دليل الشحن والشراكة</div>
+              </div>
+              <span class="text-2xl">📰</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Service Showcase Strip -->
+    <section class="grid sm:grid-cols-3 gap-4">
+      <div class="glass-card p-4 flex items-center gap-3.5">
+        <img id="vis-bus-img" alt="رحلات الباص" class="w-20 h-16 rounded-xl object-cover border border-slate-700 shrink-0" />
+        <div>
+          <div class="text-sm font-black text-white">نقل ركاب منتظم</div>
+          <div class="text-xs text-slate-400">مقاعد مريحة ومواعيد واضحة من القاهرة وأسوان.</div>
+        </div>
+      </div>
+      <div class="glass-card p-4 flex items-center gap-3.5">
+        <img id="vis-cargo-img" alt="الشحن السريع" class="w-20 h-16 rounded-xl object-cover border border-slate-700 shrink-0" />
+        <div>
+          <div class="text-sm font-black text-white">طرود وشحن سريع</div>
+          <div class="text-xs text-slate-400">فحص وتوثيق للطرود مع وصول خلال 7–10 أيام.</div>
+        </div>
+      </div>
+      <div class="glass-card p-4 flex items-center gap-3.5">
+        <img id="vis-furniture-img" alt="نقل وتغليف الأثاث" class="w-20 h-16 rounded-xl object-cover border border-slate-700 shrink-0" />
+        <div>
+          <div class="text-sm font-black text-white">فك وتغليف الأثاث</div>
+          <div class="text-xs text-slate-400">معاينة منزلية وتغليف واقٍ من الباب إلى الباب.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pro Workflow & Instant Ticket/Shipment Lookup -->
+    <section id="pro-workflow" class="grid lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-7 glass-card p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="workflow-title" class="text-lg sm:text-xl font-black text-white">آلية العمل المعتمدة</h3>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">ISO / SOP Ready</span>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3 text-xs">
+          <div class="rounded-2xl bg-[#090D16] border border-slate-800 p-4 space-y-1">
+            <div class="text-sky-400 font-black">01 • الحجز والتوثيق</div>
+            <p class="text-slate-300 leading-relaxed">إدخال البيانات وإصدار رقم مرجعي فوري مع إشعار واتساب.</p>
+          </div>
+          <div class="rounded-2xl bg-[#090D16] border border-slate-800 p-4 space-y-1">
+            <div class="text-sky-400 font-black">02 • الفحص والتخليص</div>
+            <p class="text-slate-300 leading-relaxed">تدقيق التغليف والموافقات الأمنية عبر أرقين وأشكيت أو الطيران.</p>
+          </div>
+          <div class="rounded-2xl bg-[#090D16] border border-slate-800 p-4 space-y-1">
+            <div class="text-sky-400 font-black">03 • التسليم المعتمد</div>
+            <p class="text-slate-300 leading-relaxed">استلام آمن في السودان عبر الوكيل الرسمي عبدونتود.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 glass-card p-6 space-y-3">
+        <h3 id="lookup-title" class="text-lg font-black text-white">استعلام سريع عن تذكرة</h3>
+        <p id="lookup-desc" class="text-xs text-slate-400">ابحث برقم التذكرة (مثال: AN-2027-0001) أو اسم المسافر المحفوظ محلياً.</p>
+        <div class="flex gap-2">
+          <input id="ticket-lookup-input" type="text" placeholder="AN-2027-0001" dir="ltr" class="input-luxury flex-1 px-3.5 py-2.5 text-sm" />
+          <button id="ticket-lookup-btn" type="button" class="gold-btn px-5 py-2.5 text-xs sm:text-sm shrink-0">بحث</button>
+        </div>
+        <div id="ticket-lookup-result" class="hidden rounded-xl bg-[#090D16] border border-sky-400/30 p-3 text-xs text-slate-200"></div>
+      </div>
+    </section>
+
+    <!-- Services Switcher & Booking Forms -->
+    <section id="services-section" class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-black text-white">خدمات <span class="gold-text">الحجز والشحن</span></h3>
+          <p class="text-xs sm:text-sm text-slate-400">اختر الخدمة لإتمام الطلب وإرساله مباشرة إلى واتساب 01156918664.</p>
+        </div>
+        <button type="button" onclick="openBookingModal(activeServiceKey)" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 border border-slate-700 text-sky-300 hover:border-sky-400/50 transition">
+          فتح في نافذة مستقلة
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button type="button" data-service="tickets" class="service-card-btn active glass-card p-4 text-right transition">
+          <div class="text-sm font-black text-white">🎫 حجز التذاكر</div>
+          <div class="text-xs text-slate-400 mt-1">18 مدينة + تذكرة طباعة</div>
+        </button>
+        <button type="button" data-service="express" class="service-card-btn glass-card p-4 text-right transition">
+          <div class="text-sm font-black text-white">📦 الشحن السريع</div>
+          <div class="text-xs text-slate-400 mt-1">شحن بالباص 7–10 أيام</div>
+        </button>
+        <button type="button" data-service="security" class="service-card-btn glass-card p-4 text-right transition">
+          <div class="text-sm font-black text-white">🛡️ الموافقات الأمنية</div>
+          <div class="text-xs text-slate-400 mt-1">بر (أرقين/أشكيت) وطيران</div>
+        </button>
+        <button type="button" data-service="furniture" class="service-card-btn glass-card p-4 text-right transition">
+          <div class="text-sm font-black text-white">🛋️ شحن الأثاث</div>
+          <div class="text-xs text-slate-400 mt-1">فك وتغليف ونقل من الباب</div>
+        </button>
+      </div>
+
+      <div class="glass-card p-6 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800">
+          <p id="service-banner-text" class="text-xs sm:text-sm text-slate-200"></p>
+          <span id="service-banner-pill" class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold">تذاكر الركاب</span>
+        </div>
+
+        <div id="service-panels-host">
+          <!-- Tickets Form -->
+          <form id="panel-tickets" class="service-panel grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">اسم المسافر الكامل *</label>
+              <input id="tk-name" type="text" required placeholder="الاسم الثلاثي" class="input-luxury w-full px-4 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الهاتف / واتساب *</label>
+              <input id="tk-phone" type="tel" required placeholder="01xxxxxxxxx" dir="ltr" class="input-luxury w-full px-4 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">جهة المغادرة *</label>
+              <select id="tk-departure" class="input-luxury w-full px-4 py-2.5 text-sm">
+                <option value="فرع 6 أكتوبر (سنتر المستقبل)">فرع 6 أكتوبر (سنتر المستقبل)</option>
+                <option value="فرع فيصل (المطبعة - شارع القناوي)">فرع فيصل (المطبعة - شارع القناوي)</option>
+                <option value="مكتب أسوان / المعبر">مكتب أسوان / المعبر</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">بحث عن مدينة في السودان</label>
+              <input id="tk-city-search" type="text" placeholder="اكتب اسم المدينة..." class="input-luxury w-full px-4 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">وجهة الوصول (السودان فقط) *</label>
+              <select id="tk-city" class="input-luxury w-full px-4 py-2.5 text-sm"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">تاريخ السفر *</label>
+              <input id="tk-date" type="date" required class="input-luxury w-full px-4 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">عدد المقاعد *</label>
+              <input id="tk-seats" type="number" min="1" max="30" value="1" class="input-luxury w-full px-4 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">تفاصيل المقعد</label>
+              <select id="tk-seat-side" class="input-luxury w-full px-4 py-2.5 text-sm">
+                <option value="شباك (يمين)">شباك (يمين)</option>
+                <option value="شباك (يسار)">شباك (يسار)</option>
+                <option value="ممر">ممر</option>
+                <option value="صف أمامي">صف أمامي</option>
+                <option value="مقاعد عائلية متجاورة">مقاعد عائلية متجاورة</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">ملاحظات إضافية</label>
+              <input id="tk-notes" type="text" placeholder="أمتعة إضافية أو مرافق..." class="input-luxury w-full px-4 py-2.5 text-sm" />
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-4 bg-[#090D16] border border-slate-800 rounded-2xl p-4">
+              <div class="space-y-1">
+                <div id="tk-city-info" class="text-xs text-slate-300"></div>
+                <div class="text-[11px] text-amber-300 font-bold">سياسة الارتجاع: خصم 50% ولا تُرد التذكرة نهائياً إلا قبل القيام بـ 24 ساعة.</div>
+              </div>
+              <div class="text-left">
+                <div class="text-[11px] text-slate-400">الإجمالي التقديري</div>
+                <div id="live-ticket-total" class="text-2xl font-black text-sky-400">2,800 ج.م</div>
+              </div>
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap gap-3">
+              <button type="submit" class="gold-btn px-7 py-3 text-sm">إصدار التذكرة وإرسال واتساب</button>
+              <button type="button" onclick="previewLastOrDraftTicket()" class="px-5 py-3 rounded-xl font-bold text-sm bg-slate-800 border border-slate-700 text-sky-300 hover:border-sky-400/50 transition">معاينة التذكرة</button>
+            </div>
+          </form>
+
+          <!-- Express Shipping Form -->
+          <form id="panel-express" class="service-panel hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">اسم المرسل *</label>
+              <input id="exp-name" type="text" required placeholder="الاسم الكامل" class="input-luxury w-full px-4 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الهاتف / واتساب *</label>
+              <input id="exp-phone" type="tel" required placeholder="01xxxxxxxxx" dir="ltr" class="input-luxury w-full px-4 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">نوع الشحنة *</label>
+              <select id="exp-type" class="input-luxury w-full px-4 py-2.5 text-sm">
+                <option value="طرود شخصية وهدايا">طرود شخصية وهدايا</option>
+                <option value="بضائع تجارية">بضائع تجارية</option>
+                <option value="مواد غذائية ومعلبات">مواد غذائية ومعلبات</option>
+                <option value="أدوية ومستلزمات">أدوية ومستلزمات</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">عدد الطرود / الكراتين *</label>
+              <input id="exp-count" type="number" min="1" value="1" class="input-luxury w-full px-4 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">الوزن التقديري *</label>
+              <input id="exp-weight" type="text" required placeholder="مثال: 25 كجم" class="input-luxury w-full px-4 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">صورة الطرد (اختياري)</label>
+              <input id="exp-photo" type="file" accept="image/*" class="input-luxury w-full px-3 py-2 text-xs" />
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <button type="submit" class="gold-btn px-7 py-3 text-sm">إرسال طلب الشحن السريع للواتساب</button>
+            </div>
+          </form>
+
+          <!-- Security Approval Form -->
+          <form id="panel-security" class="service-panel hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">اسم المسافر *</label>
+              <input id="sec-name" type="text" required placeholder="كما في الجواز" class="input-luxury w-full px-4 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الهاتف / واتساب *</label>
+              <input id="sec-phone" type="tel" required placeholder="01xxxxxxxxx" dir="ltr" class="input-luxury w-full px-4 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">المسار المطلوب *</label>
+              <select id="sec-type" class="input-luxury w-full px-4 py-2.5 text-sm">
+                <option value="موافقة أمنية بر — معبر أرقين">موافقة أمنية بر — معبر أرقين</option>
+                <option value="موافقة أمنية بر — معبر أشكيت">موافقة أمنية بر — معبر أشكيت</option>
+                <option value="موافقة أمنية طيران — مطار القاهرة">موافقة أمنية طيران — مطار القاهرة</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">صورة الجواز أو المستند</label>
+              <input id="sec-photo" type="file" accept="image/*" capture="environment" class="input-luxury w-full px-3 py-2 text-xs" />
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <button type="submit" class="gold-btn px-7 py-3 text-sm">إرسال طلب الموافقة الأمنية للواتساب</button>
+            </div>
+          </form>
+
+          <!-- Furniture Shipping Form -->
+          <form id="panel-furniture" class="service-panel hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">اسم العميل *</label>
+              <input id="fur-name" type="text" required placeholder="الاسم الكامل" class="input-luxury w-full px-4 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الهاتف / واتساب *</label>
+              <input id="fur-phone" type="tel" required placeholder="01xxxxxxxxx" dir="ltr" class="input-luxury w-full px-4 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">نوع الخدمة *</label>
+              <select id="fur-service" class="input-luxury w-full px-4 py-2.5 text-sm">
+                <option value="فك وتغليف ونقل كامل إلى السودان">فك وتغليف ونقل كامل إلى السودان</option>
+                <option value="شحن أجهزة كهربائية ومنزلية">شحن أجهزة كهربائية ومنزلية</option>
+                <option value="شحن غرف نوم ومجالس">شحن غرف نوم ومجالس</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">تفاصيل الأثاث والوجهة في السودان *</label>
+              <textarea id="fur-details" rows="2" required placeholder="مثال: غرفة نوم كاملة + ثلاجة 14 قدم إلى بورتسودان..." class="input-luxury w-full px-4 py-2.5 text-sm"></textarea>
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3 flex items-center gap-2">
+              <input id="fur-home-visit" type="checkbox" class="w-4 h-4 accent-sky-400" />
+              <label for="fur-home-visit" class="text-xs font-bold text-slate-200">أطلب معاينة منزلية داخل مصر</label>
+            </div>
+            <div id="fur-address-wrap" class="hidden sm:col-span-2 lg:col-span-3">
+              <input id="fur-address" type="text" placeholder="عنوان المعاينة بالتفصيل..." class="input-luxury w-full px-4 py-2.5 text-sm" />
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <button type="submit" class="gold-btn px-7 py-3 text-sm">إرسال طلب شحن الأثاث للواتساب</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 Sudan Destinations -->
+    <section id="sudan-cities" class="space-y-4">
+      <div>
+        <h3 class="text-2xl sm:text-3xl font-black text-white">مدن السودان <span class="gold-text">والأسعار</span></h3>
+        <p class="text-xs sm:text-sm text-slate-400">اضغط على أي مدينة لاختيارها مباشرة في نموذج الحجز.</p>
+      </div>
+      <div id="sudan-cities-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+    </section>
+
+    <!-- Shipping Categories -->
+    <section id="shipping-prices" class="space-y-4">
+      <div>
+        <h3 class="text-2xl sm:text-3xl font-black text-white">أسعار الشحن <span class="gold-text">حسب الفئة</span></h3>
+        <p class="text-xs sm:text-sm text-slate-400">جداول استرشادية مع صور توضيحية وإمكانية تغيير صورة كل فئة وحفظها محلياً.</p>
+      </div>
+      <div id="shipping-categories-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Articles & Company Profile -->
+    <section id="articles-profile" class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-black text-white">المقالات <span class="gold-text">والملف التعريفي</span></h3>
+          <p class="text-xs sm:text-sm text-slate-400">الرؤية والرسالة، الخدمات الأساسية، والشحن التجاري مع الوكيل الرسمي <strong class="text-amber-300">عبدونتود</strong>.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold">
+          أولاد النيل × عبدونتود
+        </span>
+      </div>
+
+      <div id="articles-grid" class="grid md:grid-cols-3 gap-5"></div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="glass-card p-6 space-y-2">
+          <h4 class="text-lg font-black text-sky-400">رؤيتنا ورسالتنا</h4>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <strong>رؤيتنا:</strong> أن نكون الخيار الأول والأكثر موثوقية للشحن والسفريات بين مصر والسودان عبر تجربة نقل منظمة ترتكز على الأمان والوضوح.
+            <br />
+            <strong>رسالتنا:</strong> ربط مصر بمختلف مدن السودان بخدمة شحن وسفريات احترافية تحافظ على سلامة المقتنيات.
+          </p>
+        </div>
+        <div class="glass-card p-6 space-y-2">
+          <h4 class="text-lg font-black text-sky-400">لماذا يختارنا العملاء؟</h4>
+          <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>شراكة رسمية على الأرض مع الوكيل المعتمد في السودان (شركة عبدونتود).</li>
+            <li>تغليف دقيق ومتابعة واضحة للشحنات والطرود.</li>
+            <li>تغطية شاملة لـ 18 مدينة وولاية سودانية.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Customer Reviews & Interactive Rating -->
+    <section id="reviews-section" class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h3 id="reviews-heading" class="text-2xl sm:text-3xl font-black text-white">تقييمات <span class="gold-text">العملاء</span></h3>
+          <p id="reviews-subtitle" class="text-xs sm:text-sm text-slate-400">آراء حقيقية للمسافرين وأصحاب الشحنات بين مصر والسودان.</p>
+        </div>
+        <div class="glass-card px-4 py-2.5 flex items-center gap-3">
+          <div class="text-2xl font-black text-amber-400" id="avg-rating-value">4.9</div>
+          <div class="text-xs">
+            <div class="text-amber-400 font-bold">★★★★★</div>
+            <div id="reviews-count-label" class="text-slate-400">3 تقييمات معتمدة</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="reviews-grid" class="grid md:grid-cols-3 gap-4"></div>
+
+      <form id="review-form" class="glass-card p-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+        <div>
+          <label id="rev-name-label" class="block text-xs font-bold text-slate-300 mb-1.5">الاسم *</label>
+          <input id="rev-name" type="text" required placeholder="مثال: أحمد محمود" class="input-luxury w-full px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label id="rev-city-label" class="block text-xs font-bold text-slate-300 mb-1.5">المدينة / الخدمة</label>
+          <input id="rev-city" type="text" placeholder="بورتسودان • شحن سريع" class="input-luxury w-full px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label id="rev-rating-label" class="block text-xs font-bold text-slate-300 mb-1.5">التقييم</label>
+          <select id="rev-rating" class="input-luxury w-full px-3.5 py-2.5 text-sm">
+            <option value="5">★★★★★ (5/5)</option>
+            <option value="4">★★★★☆ (4/5)</option>
+            <option value="3">★★★☆☆ (3/5)</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2 lg:col-span-4 grid sm:grid-cols-12 gap-3">
+          <input id="rev-comment" type="text" required placeholder="اكتب تجربتك مع الحجز أو الشحن..." class="input-luxury sm:col-span-9 px-3.5 py-2.5 text-sm" />
+          <button id="rev-submit-btn" type="submit" class="gold-btn sm:col-span-3 py-2.5 text-sm">إضافة التقييم</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer-locations" class="bg-[#060911] border-t border-slate-800 py-10 px-4 text-xs text-slate-300 space-y-6 no-print">
+    <div class="max-w-7xl mx-auto space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div>
+          <div class="font-sans text-2xl font-black text-white">أولاد النيل للشحن والسفريات × عبدونتود</div>
+          <p class="text-slate-400 mt-1">أرقام التواصل المباشرة ومواقع المكاتب المعتمدة</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5">
+            <a href="tel:01113237776" class="font-extrabold text-white hover:text-sky-300" dir="ltr">01113237776</a>
+            <button type="button" onclick="copyPhone('01113237776')" class="text-[10px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-200">نسخ</button>
+          </div>
+          <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5">
+            <a href="tel:01035021598" class="font-extrabold text-white hover:text-sky-300" dir="ltr">01035021598</a>
+            <button type="button" onclick="copyPhone('01035021598')" class="text-[10px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-200">نسخ</button>
+          </div>
+          <div class="flex items-center gap-1.5 bg-emerald-950 border border-emerald-500/40 rounded-xl px-3 py-1.5">
+            <a href="https://wa.me/201156918664" target="_blank" rel="noopener noreferrer" class="font-extrabold text-emerald-200" dir="ltr">واتساب: 01156918664</a>
+            <button type="button" onclick="copyPhone('01156918664')" class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-200">نسخ</button>
+          </div>
+          <a href="https://www.facebook.com/share/1cUTBqLxD6/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 bg-sky-950/80 border border-sky-500/40 rounded-xl px-3 py-1.5 font-extrabold text-sky-200 hover:bg-sky-500/20 transition">
+            <span>فيسبوك</span>
+          </a>
+          <a href="https://www.instagram.com/travel992026?hvrq=bGt6dHlsMXo4Mzc3" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 bg-pink-950/80 border border-pink-500/40 rounded-xl px-3 py-1.5 font-extrabold text-pink-200 hover:bg-pink-500/20 transition">
+            <span>إنستغرام</span>
+          </a>
+          <button type="button" onclick="copySiteLink()" class="flex items-center gap-1.5 bg-amber-500/15 border border-amber-400/40 rounded-xl px-3 py-1.5 font-extrabold text-amber-200 hover:bg-amber-500/25 transition">
+            <span>🔗 نسخ رابط الموقع للعميل</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-slate-900/80 rounded-2xl p-4 border border-slate-800 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div><strong class="text-sky-300">📍 فرع 6 أكتوبر:</strong> الحي السادس، سنتر المستقبل</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%D8%A3%D9%88%D9%84%D8%A7%D8%AF+%D8%A7%D9%84%D9%86%D9%8A%D9%84+%D9%84%D9%84%D8%B4%D8%AD%D9%86+6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1" target="_blank" rel="noopener noreferrer" class="text-sky-300 font-bold hover:underline shrink-0">قوقل ماب ↗</a>
+          </div>
+          <div class="rounded-xl overflow-hidden border border-slate-800 h-48 bg-slate-950">
+            <iframe
+              title="خريطة فرع 6 أكتوبر - أولاد النيل للشحن"
+              src="https://maps.google.com/maps?q=6th%20of%20October%20City%20Future%20Center%20Giza%20Egypt&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/80 rounded-2xl p-4 border border-slate-800 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div><strong class="text-sky-300">📍 فرع فيصل:</strong> المطبعة، شارع القناوي (كنتاكي) بعد بنك مصر</div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%D8%A3%D9%88%D9%84%D8%A7%D8%AF+%D8%A7%D9%84%D9%86%D9%8A%D9%84+%D9%84%D9%84%D8%B4%D8%AD%D9%86+%D9%81%D9%8A%D8%B5%D9%84" target="_blank" rel="noopener noreferrer" class="text-sky-300 font-bold hover:underline shrink-0">قوقل ماب ↗</a>
+          </div>
+          <div class="rounded-xl overflow-hidden border border-slate-800 h-48 bg-slate-950">
+            <iframe
+              title="خريطة فرع فيصل - أولاد النيل للشحن"
+              src="https://maps.google.com/maps?q=Faisal%20Street%20Giza%20Egypt&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center text-[11px] text-slate-500">
+        جميع الحقوق محفوظة © أولاد النيل للشحن والسفريات × عبدونتود
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Social Quick-Access Dock -->
+  <div id="social-dock" class="fixed bottom-4 left-4 z-40 flex flex-col items-start gap-2 no-print">
+    <div id="social-menu" class="hidden flex-col gap-1.5 glass-card p-2.5 shadow-2xl">
+      <a href="https://wa.me/201156918664" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25">واتساب (01156918664)</a>
+      <a href="https://www.facebook.com/share/1cUTBqLxD6/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-sky-500/15 text-sky-300 text-xs font-bold hover:bg-sky-500/25">فيسبوك</a>
+      <a href="https://www.instagram.com/travel992026?hvrq=bGt6dHlsMXo4Mzc3" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-pink-500/15 text-pink-300 text-xs font-bold hover:bg-pink-500/25">إنستغرام</a>
+      <a href="#footer-locations" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold hover:bg-slate-700">خرائط المكاتب</a>
+    </div>
+    <button id="social-menu-toggle" type="button" aria-expanded="false" aria-controls="social-menu" class="gold-btn px-4 py-2.5 shadow-xl text-xs sm:text-sm">
+      تواصل سريع
+    </button>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto flex items-start justify-center no-print">
+    <div class="w-full max-w-4xl my-6 glass-card overflow-hidden">
+      <div class="bg-[#090D16] px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-2">
+        <h3 id="booking-modal-title" class="text-lg font-black text-sky-400">نافذة الحجز المباشرة</h3>
+        <button id="close-booking-modal" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-700 text-slate-200">إغلاق ✕</button>
+      </div>
+      <div id="booking-modal-body" class="p-6"></div>
+    </div>
+  </div>
+
+  <!-- Printable E-Ticket Modal -->
+  <div id="ticket-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto flex items-start justify-center">
+    <div class="w-full max-w-3xl my-6 space-y-4">
+      <div class="glass-card p-4 flex flex-wrap items-center justify-between gap-2 no-print">
+        <div class="text-sm font-extrabold text-sky-300">معاينة التذكرة الإلكترونية للطباعة</div>
+        <div class="flex flex-wrap gap-2">
+          <button id="print-ticket-btn" type="button" class="gold-btn px-4 py-2 text-xs sm:text-sm">طباعة التذكرة</button>
+          <button id="wa-ticket-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-500">إرسال واتساب</button>
+          <button id="close-ticket-modal" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 border border-slate-700 text-slate-200">إغلاق ✕</button>
+        </div>
+      </div>
+
+      <div id="printable-ticket" class="bg-white text-slate-900 rounded-2xl overflow-hidden border-2 border-sky-500 shadow-2xl">
+        <div class="bg-[#090D16] text-white p-5 border-b-4 border-sky-500 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-sans text-2xl font-black text-sky-300">أولاد النيل للشحن والسفريات</h2>
+            <p class="text-xs text-slate-300">الوكيل الرسمي: <span class="text-sky-300 font-bold">عبدونتود للخدمات اللوجستية والنقل المشترك</span></p>
+          </div>
+          <div class="text-left bg-white/10 border border-sky-400/50 rounded-xl px-4 py-2">
+            <div class="text-[10px] text-sky-300 font-bold">رقم التذكرة</div>
+            <div id="t-id" class="text-base font-black text-white" dir="ltr">AN-2027-0001</div>
+          </div>
+        </div>
+
+        <div class="p-5 grid grid-cols-2 sm:grid-cols-3 gap-4 border-b border-slate-200 text-sm">
+          <div class="col-span-2"><div class="text-[11px] text-slate-500 font-bold">اسم المسافر</div><div id="t-name" class="font-extrabold text-base">--</div></div>
+          <div><div class="text-[11px] text-slate-500 font-bold">رقم التواصل</div><div id="t-phone" class="font-bold" dir="ltr">--</div></div>
+          <div><div class="text-[11px] text-slate-500 font-bold">جهة المغادرة</div><div id="t-departure" class="font-extrabold">--</div></div>
+          <div><div class="text-[11px] text-slate-500 font-bold">الوجهة</div><div id="t-city" class="font-black">--</div></div>
+          <div><div class="text-[11px] text-slate-500 font-bold">تاريخ السفر</div><div id="t-date" class="font-bold">--</div></div>
+          <div><div class="text-[11px] text-slate-500 font-bold">عدد المقاعد</div><div id="t-seats" class="font-bold">--</div></div>
+          <div><div class="text-[11px] text-slate-500 font-bold">تفاصيل المقعد</div><div id="t-seat-side" class="font-black text-sky-700">--</div></div>
+          <div class="bg-[#090D16] text-sky-300 rounded-xl p-2 text-center"><div class="text-[10px]">الإجمالي</div><div id="t-total" class="font-black">--</div></div>
+        </div>
+
+        <div class="p-5 grid sm:grid-cols-3 gap-4 items-center border-b border-slate-200">
+          <div class="sm:col-span-2">
+            <div class="text-xs font-black text-slate-900 mb-1.5">تعليمات المسافر:</div>
+            <ul class="text-[11px] text-slate-700 list-disc list-inside space-y-0.5">
+              <li>التذكرة لا تُرد بعد صرفها وعند ارتجاعها خصم 50% من القيمة.</li>
+              <li>التذكرة لا تُرد نهائياً إلا قبل القيام بـ 24 ساعة.</li>
+              <li>مسموح شنطة كبيرة + شنطة ظهر وأي عفش زائد يُدفع له قيمة شحن.</li>
+              <li>عدم اصطحاب الحيوانات والمواد المحظورة، والشركة غير مسؤولة عن الشنط في المعابر.</li>
+            </ul>
+          </div>
+          <div class="text-center border border-slate-200 rounded-xl p-3 bg-slate-50">
+            <div class="barcode-strip w-full rounded"></div>
+            <div id="t-barcode" class="text-[10px] font-mono text-slate-600 mt-1.5 tracking-widest">AN-2027-0001</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-100 px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-slate-700">
+          <div>6 أكتوبر: الحي السادس، سنتر المستقبل | فيصل: المطبعة، شارع القناوي (كنتاكي) بعد بنك مصر</div>
+          <div dir="ltr">01113237776 | 01035021598 | WA: 01156918664</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto flex items-start justify-center no-print">
+    <div class="w-full max-w-5xl my-6 glass-card overflow-hidden">
+      <div class="bg-[#090D16] px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="text-lg font-black text-sky-400">لوحة تحكم المدير</h3>
+        <div class="flex gap-2">
+          <button id="admin-logout-btn" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold border border-red-500/40 text-red-300">قفل اللوحة</button>
+          <button id="close-admin-modal" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-700 text-slate-200">إغلاق ✕</button>
+        </div>
+      </div>
+
+      <div id="admin-pin-screen" class="p-8 text-center space-y-4">
+        <div class="text-3xl">🔑</div>
+        <h4 class="text-xl font-extrabold text-white">أدخل الرقم السري (4 أرقام)</h4>
+        <div class="max-w-xs mx-auto space-y-3">
+          <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="• • • •" class="input-luxury w-full text-center text-2xl tracking-[0.6em] font-black py-3" />
+          <button id="admin-pin-submit" type="button" class="gold-btn w-full py-3 text-sm">دخول</button>
+          <p id="admin-pin-error" class="text-xs text-red-400 font-bold hidden">الرقم السري غير صحيح.</p>
+        </div>
+      </div>
+
+      <div id="admin-dashboard" class="hidden p-6 space-y-8">
+        <div class="space-y-3">
+          <h4 class="text-lg font-extrabold text-sky-300">حجوزات التذاكر (<span id="admin-bookings-count">0</span>)</h4>
+          <div class="overflow-x-auto rounded-2xl border border-slate-800">
+            <table class="w-full text-right text-xs sm:text-sm">
+              <thead class="bg-[#090D16] text-sky-300 border-b border-slate-800">
+                <tr>
+                  <th class="p-3">رقم التذكرة</th>
+                  <th class="p-3">الاسم</th>
+                  <th class="p-3">الوجهة</th>
+                  <th class="p-3">الإجمالي</th>
+                  <th class="p-3 text-center">إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="admin-bookings-tbody" class="divide-y divide-slate-800 bg-slate-900/50"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-4 border-t border-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-lg font-extrabold text-sky-300">تعديل أسعار مدن السودان الـ 18</h4>
+            <div class="flex gap-2">
+              <button id="reset-prices-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-700 text-slate-200">استعادة الافتراضي</button>
+              <button id="save-prices-btn" type="button" class="gold-btn px-5 py-2 text-xs">حفظ الأسعار</button>
+            </div>
+          </div>
+          <div id="admin-prices-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+        </div>
+
+        <div class="space-y-3 pt-4 border-t border-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-lg font-extrabold text-sky-300">تعديل أسعار الشحن حسب الفئة</h4>
+            <div class="flex gap-2">
+              <button id="reset-shipping-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-700 text-slate-200">استعادة الشحن</button>
+              <button id="save-shipping-btn" type="button" class="gold-btn px-5 py-2 text-xs">حفظ أسعار الشحن</button>
+            </div>
+          </div>
+          <div id="admin-shipping-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div class="space-y-3 pt-4 border-t border-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-lg font-extrabold text-sky-300">تعديل نصوص الصفحة الرئيسية والمقالات</h4>
+            <div class="flex gap-2">
+              <button id="reset-content-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-700 text-slate-200">استعادة النصوص</button>
+              <button id="save-content-btn" type="button" class="gold-btn px-5 py-2 text-xs">حفظ المحتوى</button>
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-3">
+            <div class="bg-[#090D16] border border-slate-800 rounded-2xl p-3 space-y-1.5">
+              <label class="text-xs font-bold text-sky-300">العنوان الرئيسي</label>
+              <input id="admin-hero-title" type="text" class="input-luxury w-full px-3 py-2 text-xs" />
+            </div>
+            <div class="bg-[#090D16] border border-slate-800 rounded-2xl p-3 space-y-1.5">
+              <label class="text-xs font-bold text-sky-300">واتساب (بدون صفر البداية)</label>
+              <input id="admin-wa-number" type="text" dir="ltr" class="input-luxury w-full px-3 py-2 text-xs" />
+            </div>
+            <div class="md:col-span-2 bg-[#090D16] border border-slate-800 rounded-2xl p-3 space-y-1.5">
+              <label class="text-xs font-bold text-sky-300">نبذة الصفحة الرئيسية</label>
+              <textarea id="admin-hero-desc" rows="2" class="input-luxury w-full px-3 py-2 text-xs"></textarea>
+            </div>
+          </div>
+          <div id="admin-articles-grid" class="grid md:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div class="space-y-3 pt-4 border-t border-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-lg font-extrabold text-sky-300">تعديل شريط الأخبار المتحرك</h4>
+            <button id="save-ticker-btn" type="button" class="gold-btn px-5 py-2 text-xs">حفظ الشريط</button>
+          </div>
+          <textarea id="admin-ticker-input" rows="2" class="input-luxury w-full px-4 py-2.5 text-xs" placeholder="افصل بين كل عبارة بعلامة |"></textarea>
+        </div>
+
+        <div class="space-y-4 pt-4 border-t border-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-lg font-extrabold text-sky-300">ألوان الصفحة والخط (8 ألوان ملكية داكنة)</h4>
+            <div class="flex gap-2">
+              <button id="reset-theme-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-700 text-slate-200">استعادة الافتراضي</button>
+              <button id="save-theme-btn" type="button" class="gold-btn px-5 py-2 text-xs">تطبيق المظهر</button>
+            </div>
+          </div>
+
+          <div id="royal-themes-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div class="bg-[#090D16] border border-slate-800 rounded-xl p-3 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-200">لون الخلفية</span>
+              <input id="theme-bg-color" type="color" value="#090D16" class="w-11 h-8 rounded bg-transparent cursor-pointer" />
+            </div>
+            <div class="bg-[#090D16] border border-slate-800 rounded-xl p-3 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-200">لون الخط</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="setFontColorPreset('#EAB308')" title="ذهبي ملكي" class="w-6 h-6 rounded-full border border-amber-200/60 bg-amber-500"></button>
+                <input id="theme-font-color" type="color" value="#FACC15" class="w-11 h-8 rounded bg-transparent cursor-pointer" />
+              </div>
+            </div>
+            <div class="bg-[#090D16] border border-slate-800 rounded-xl p-3 space-y-1">
+              <label for="theme-font-family" class="block text-[11px] font-bold text-slate-300">نوع الخط</label>
+              <select id="theme-font-family" class="input-luxury w-full px-2.5 py-1.5 text-xs font-bold">
+                <option value="'Cairo', sans-serif">Cairo (عصري واضح)</option>
+                <option value="'Amiri', serif">Amiri (كلاسيكي ملكي)</option>
+                <option value="system-ui, sans-serif">System UI (افتراضي النظام)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = '201156918664';
+    const ADMIN_PINS = ['2027', '٢٠٢٧'];
+
+    function svgDataUri(svg) {
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    }
+
+    const ILLUSTRATIONS = {
+      hero: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#090D16"/>
+            <stop offset="100%" stop-color="#0F243A"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="280" rx="20" fill="url(#bg)"/>
+        <path d="M50 220 Q200 180 320 210 T590 175" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="8 8" opacity="0.5"/>
+        <circle cx="95" cy="95" r="36" fill="#0284C7" opacity="0.25"/>
+        <text x="95" y="102" fill="#E0F2FE" font-family="Cairo,sans-serif" font-size="22" font-weight="900" text-anchor="middle">مصر</text>
+        <circle cx="545" cy="95" r="36" fill="#007229" opacity="0.3"/>
+        <text x="545" y="102" fill="#DCFCE7" font-family="Cairo,sans-serif" font-size="22" font-weight="900" text-anchor="middle">السودان</text>
+        <rect x="210" y="68" width="220" height="54" rx="14" fill="#111827" stroke="#38BDF8" stroke-width="2"/>
+        <text x="320" y="102" fill="#7DD3FC" font-family="Cairo,sans-serif" font-size="18" font-weight="800" text-anchor="middle">أرقين • أشكيت • جو</text>
+        <rect x="170" y="155" width="130" height="72" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+        <rect x="184" y="170" width="38" height="22" rx="4" fill="#38BDF8"/>
+        <rect x="230" y="170" width="54" height="22" rx="4" fill="#7DD3FC"/>
+        <circle cx="204" cy="227" r="11" fill="#090D16" stroke="#38BDF8" stroke-width="3"/>
+        <circle cx="272" cy="227" r="11" fill="#090D16" stroke="#38BDF8" stroke-width="3"/>
+        <rect x="340" y="165" width="130" height="62" rx="12" fill="#111827" stroke="#FACC15" stroke-width="2"/>
+        <text x="405" y="202" fill="#FDE047" font-family="Cairo,sans-serif" font-size="16" font-weight="800" text-anchor="middle">7–10 أيام شحن</text>
+      </svg>`),
+      bus: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+        <rect width="240" height="160" rx="16" fill="#0B192C"/>
+        <rect x="32" y="38" width="176" height="76" rx="16" fill="#1E3A5F" stroke="#38BDF8" stroke-width="3"/>
+        <rect x="48" y="52" width="38" height="26" rx="5" fill="#38BDF8"/>
+        <rect x="96" y="52" width="38" height="26" rx="5" fill="#7DD3FC"/>
+        <rect x="144" y="52" width="46" height="26" rx="5" fill="#38BDF8"/>
+        <circle cx="72" cy="116" r="14" fill="#090D16" stroke="#38BDF8" stroke-width="4"/>
+        <circle cx="168" cy="116" r="14" fill="#090D16" stroke="#38BDF8" stroke-width="4"/>
+      </svg>`),
+      cargo: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+        <rect width="240" height="160" rx="16" fill="#0E1D21"/>
+        <polygon points="120,26 196,62 120,98 44,62" fill="#0284C7" stroke="#7DD3FC" stroke-width="3"/>
+        <polygon points="44,62 120,98 120,140 44,104" fill="#0F172A" stroke="#38BDF8" stroke-width="3"/>
+        <polygon points="196,62 120,98 120,140 196,104" fill="#1E293B" stroke="#38BDF8" stroke-width="3"/>
+      </svg>`),
+      furniture: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+        <rect width="240" height="160" rx="16" fill="#1B1426"/>
+        <rect x="36" y="72" width="168" height="44" rx="10" fill="#334155" stroke="#FACC15" stroke-width="3"/>
+        <rect x="52" y="42" width="136" height="36" rx="10" fill="#475569" stroke="#FACC15" stroke-width="3"/>
+        <rect x="46" y="116" width="14" height="16" rx="3" fill="#FACC15"/>
+        <rect x="180" y="116" width="14" height="16" rx="3" fill="#FACC15"/>
+      </svg>`),
+      artExpress: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300">
+        <rect width="640" height="300" fill="#091526"/>
+        <circle cx="520" cy="70" r="90" fill="#0284C7" opacity="0.18"/>
+        <rect x="90" y="88" width="150" height="124" rx="16" fill="#111827" stroke="#38BDF8" stroke-width="3"/>
+        <rect x="265" y="112" width="110" height="100" rx="14" fill="#111827" stroke="#7DD3FC" stroke-width="3"/>
+        <path d="M405 150 H545 M510 120 L548 150 L510 180" stroke="#FACC15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <text x="165" y="158" fill="#E0F2FE" font-family="Cairo,sans-serif" font-size="24" font-weight="900" text-anchor="middle">7–10 أيام</text>
+      </svg>`),
+      artRoutes: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300">
+        <rect width="640" height="300" fill="#081C24"/>
+        <path d="M70 230 C190 110, 440 110, 570 220" stroke="#38BDF8" stroke-width="5" stroke-dasharray="10 10" fill="none"/>
+        <circle cx="110" cy="195" r="14" fill="#38BDF8"/>
+        <circle cx="320" cy="138" r="14" fill="#FACC15"/>
+        <circle cx="530" cy="190" r="14" fill="#22C55E"/>
+        <text x="320" y="88" fill="#F8FAFC" font-family="Cairo,sans-serif" font-size="28" font-weight="900" text-anchor="middle">18 مدينة سودانية</text>
+      </svg>`),
+      artB2b: svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300">
+        <rect width="640" height="300" fill="#111827"/>
+        <rect x="110" y="75" width="420" height="150" rx="22" fill="#090D16" stroke="#38BDF8" stroke-width="3"/>
+        <text x="320" y="142" fill="#38BDF8" font-family="Cairo,sans-serif" font-size="30" font-weight="900" text-anchor="middle">شراكة B2B المعتمدة</text>
+        <text x="320" y="182" fill="#CBD5E1" font-family="Cairo,sans-serif" font-size="18" font-weight="700" text-anchor="middle">أولاد النيل × عبدونتود</text>
+      </svg>`)
+    };
+
+    const DEFAULT_CITIES = [
+      { id: 'khartoum', name: 'الخرطوم', duration: '24–36 ساعة', price: 2800 },
+      { id: 'omdurman', name: 'أم درمان', duration: '24–36 ساعة', price: 2800 },
+      { id: 'bahri', name: 'بحري', duration: '24–36 ساعة', price: 2800 },
+      { id: 'portsudan', name: 'بورتسودان', duration: '36–48 ساعة', price: 2900 },
+      { id: 'wadmadani', name: 'مدني', duration: '30–40 ساعة', price: 2700 },
+      { id: 'atbara', name: 'عطبرة', duration: '20–30 ساعة', price: 2300 },
+      { id: 'shendi', name: 'شندي', duration: '22–32 ساعة', price: 2450 },
+      { id: 'kassala', name: 'كسلا', duration: '32–44 ساعة', price: 2750 },
+      { id: 'gedaref', name: 'القضارف', duration: '34–46 ساعة', price: 2850 },
+      { id: 'elobeid', name: 'الأبيض', duration: '38–50 ساعة', price: 3200 },
+      { id: 'kosti', name: 'كوستي', duration: '34–46 ساعة', price: 2950 },
+      { id: 'rabak', name: 'ربك', duration: '34–46 ساعة', price: 2950 },
+      { id: 'sennar', name: 'سنار', duration: '35–48 ساعة', price: 3000 },
+      { id: 'eddamazin', name: 'الدمازين', duration: '40–55 ساعة', price: 3400 },
+      { id: 'dongola', name: 'دنقلا', duration: '14–22 ساعة', price: 1900 },
+      { id: 'merowe', name: 'مروي', duration: '16–24 ساعة', price: 2050 },
+      { id: 'elfasher', name: 'الفاشر', duration: '48–72 ساعة', price: 3800 },
+      { id: 'nyala', name: 'نيالا', duration: '50–72 ساعة', price: 3900 }
+    ];
+
+    const ROYAL_DARK_THEMES = [
+      { id: 'dark-green', name: 'أخضر داكن', bg: '#052E16', font: '#FACC15', accent: '#22C55E' },
+      { id: 'dark-burgundy', name: 'عنابي داكن', bg: '#2B0712', font: '#FDE68A', accent: '#E11D48' },
+      { id: 'dark-blue', name: 'أزرق داكن', bg: '#071A38', font: '#FACC15', accent: '#38BDF8' },
+      { id: 'dark-yellow', name: 'أصفر داكن', bg: '#291D04', font: '#FEF08A', accent: '#EAB308' },
+      { id: 'royal-gold-font', name: 'ذهبي ملكي', bg: '#0A0906', font: '#EAB308', accent: '#F59E0B' },
+      { id: 'midnight-teal', name: 'تركوازي داكن', bg: '#042228', font: '#FDE68A', accent: '#14B8A6' },
+      { id: 'plum-velvet', name: 'برقوقي داكن', bg: '#1D092B', font: '#FDE047', accent: '#C084FC' },
+      { id: 'bronze-noir', name: 'برونزي داكن', bg: '#1A0F0A', font: '#FCD34D', accent: '#D97706' }
+    ];
+
+    const SHIPPING_CATEGORIES = [
+      { id: 'kitchen', title: '🍳 أجهزة المطبخ والشاشات', imgUrl: ILLUSTRATIONS.cargo, items: [['بوتجاز 5 عيون', '2,500'], ['بوتجاز مسطح', '500'], ['فرن كهربائي', '1,000'], ['ميكروويف', '1,000'], ['شاشة 43 بوصة', '2,000'], ['شاشة 55 بوصة', '3,500']] },
+      { id: 'fridge', title: '🧊 ثلاجات وغسالات', imgUrl: ILLUSTRATIONS.cargo, items: [['ثلاجة 10 قدم', '3,000'], ['ثلاجة 14 قدم', '4,500'], ['ديب فريزر', '4,000'], ['غسالة 8 كيلو', '2,500'], ['غسالة 12 كيلو', '3,000'], ['غسالة حوض واحد', '2,000']] },
+      { id: 'ac', title: '❄️ تكييف ومراوح وأجهزة منزلية', imgUrl: ILLUSTRATIONS.bus, items: [['مكيف صحراوي', '2,500'], ['مكيف أسبلت', '3,500'], ['مروحة سقف', '500'], ['مروحة استاند', '500'], ['كولر', '1,500'], ['سخان', '1,500']] },
+      { id: 'furniture', title: '🛋️ غرف وأثاث', imgUrl: ILLUSTRATIONS.furniture, items: [['غرفة كبيرة', '9,000'], ['غرفة صغيرة', '8,500'], ['سرير دبل', '1,500'], ['جلوس دمياطي', '9,000'], ['سفرة 8 كراسي', '7,000'], ['جزامة', '1,500']] },
+      { id: 'mattress', title: '🛏️ مراتب وسجاد', imgUrl: ILLUSTRATIONS.furniture, items: [['مرتبة مقاس 160', '1,500'], ['مرتبة مقاس 120', '1,200'], ['مرتبة مقاس 100', '800'], ['سجادة كبيرة', '800'], ['سجادة وسط', '800'], ['سجادة صغيرة', '400']] },
+      { id: 'boxes', title: '📦 شنط وبراميل وكراتين', imgUrl: ILLUSTRATIONS.cargo, items: [['شنطة كبيرة', '1,500'], ['شنطة صغيرة', '1,200'], ['برميل كبير', '3,500'], ['برميل صغير', '2,500'], ['كرتونة فيومي', '5,000'], ['عجلة', '500']] }
+    ];
+
+    const EDITORIAL_ARTICLES = [
+      { id: 'art-express', badge: 'الشحن السريع', title: 'وصول الطرود في 7–10 أيام', body: 'مسارات تنسيق مباشرة وفحص للتغليف والبيانات قبل التحرك بالتعاون مع عبدونتود.', imgUrl: ILLUSTRATIONS.artExpress },
+      { id: 'art-routes', badge: 'رحلات منتظمة', title: '18 مدينة وولاية سودانية', body: 'انطلاق من 6 أكتوبر وفيصل وأسوان نحو جميع ولايات السودان مع وضوح في المواعيد.', imgUrl: ILLUSTRATIONS.artRoutes },
+      { id: 'art-b2b', badge: 'عبدونتود', title: 'الشحن التجاري مع عبدونتود', body: 'حلول شحن تجاري للشركات والتجار بين مصر والسودان عبر الوكيل الرسمي عبدونتود من الباب إلى الباب.', imgUrl: ILLUSTRATIONS.artB2b }
+    ];
+
+    const DEFAULT_TICKER = [
+      'أولاد النيل للشحن والسفريات × عبدونتود للخدمات اللوجستية والنقل المشترك',
+      'رحلات منتظمة إلى 18 مدينة سودانية من 6 أكتوبر وفيصل وأسوان',
+      'الشحن السريع بالباص: من 7 إلى 10 أيام بحسب مدة التخليص',
+      'ارتجاع التذكرة: خصم 50% وفق الشروط ولا تُرد إلا قبل القيام بـ 24 ساعة'
+    ];
+
+    const SERVICE_META = {
+      tickets: { title: '🎫 حجز تذاكر الركاب', pill: 'تذاكر الركاب', text: 'تشمل حقيبة كبيرة + حقيبة ظهر، مع تحديد جهة المغادرة وتفاصيل المقعد.' },
+      express: { title: '📦 الشحن السريع بالباص', pill: '7–10 أيام', text: 'مخصص للطرود والبضائع والمواد الغذائية مع إمكانية إرفاق صورة الطرد.' },
+      security: { title: '🛡️ الموافقات الأمنية', pill: 'بر وطيران', text: 'دعم مساري البر (أرقين / أشكيت) والطيران (مطار القاهرة).' },
+      furniture: { title: '🛋️ شحن وفك وتغليف الأثاث', pill: 'من الباب للباب', text: 'خدمة متكاملة من باب المنزل في مصر إلى السودان بالتنسيق مع عبدونتود.' }
+    };
+
+    let cities = JSON.parse(localStorage.getItem('an_cities_v4') || 'null') || DEFAULT_CITIES.map(c => ({ ...c }));
+    let bookings = JSON.parse(localStorage.getItem('an_bookings_v4') || '[]');
+    let categoryImages = JSON.parse(localStorage.getItem('an_cat_images_v4') || '{}');
+    let articleImages = JSON.parse(localStorage.getItem('an_art_images_v4') || '{}');
+    let tickerItems = JSON.parse(localStorage.getItem('an_ticker_v4') || 'null') || [...DEFAULT_TICKER];
+    let shippingCategories = JSON.parse(localStorage.getItem('an_shipping_v4') || 'null') || JSON.parse(JSON.stringify(SHIPPING_CATEGORIES));
+    let editorialArticles = JSON.parse(localStorage.getItem('an_articles_v4') || 'null') || JSON.parse(JSON.stringify(EDITORIAL_ARTICLES));
+    let siteContent = JSON.parse(localStorage.getItem('an_content_v4') || 'null') || {
+      heroTitle: 'رحلات منظمة وشحن موثوق بمعايير حديثة',
+      heroDesc: 'بالتضامن مع الوكيل الرسمي في السودان شركة عبدونتود للخدمات اللوجستية والنقل المشترك: حجز تذاكر السفر، شحن سريع بالباص (7 إلى 10 أيام بحسب مدة التخليص)، إنهاء الموافقات الأمنية، وفك وتغليف ونقل الأثاث من الباب إلى الباب.',
+      waNumber: WHATSAPP_NUMBER
+    };
+    const DEFAULT_REVIEWS = [
+      { name: 'طارق عثمان', city: 'الخرطوم • تذاكر', rating: 5, comment: 'تنظيم ممتاز ومواعيد واضحة، وإصدار التذكرة الإلكترونية كان سريعاً جداً.' },
+      { name: 'منى حسن', city: 'بورتسودان • شحن سريع', rating: 5, comment: 'وصلت الطرود بتغليف سليم وبدون أي تلف بالتنسيق مع مكتب عبدونتود.' },
+      { name: 'عمر الفاروق', city: 'عطبرة • شحن أثاث', rating: 5, comment: 'فريق احترافي من المعاينة في 6 أكتوبر حتى التسليم في السودان.' }
+    ];
+    let reviews = JSON.parse(localStorage.getItem('an_reviews_v1') || 'null') || [...DEFAULT_REVIEWS];
+    let currentLang = localStorage.getItem('an_lang_v1') || 'ar';
+    let currentTicket = null;
+    let activeServiceKey = 'tickets';
+
+    function applyPageIllustrations() {
+      const heroImg = document.getElementById('hero-illustration-img');
+      const busImg = document.getElementById('vis-bus-img');
+      const cargoImg = document.getElementById('vis-cargo-img');
+      const furImg = document.getElementById('vis-furniture-img');
+      if (heroImg) heroImg.src = ILLUSTRATIONS.hero;
+      if (busImg) busImg.src = ILLUSTRATIONS.bus;
+      if (cargoImg) cargoImg.src = ILLUSTRATIONS.cargo;
+      if (furImg) furImg.src = ILLUSTRATIONS.furniture;
+    }
+
+    function showToast(msg, icon = '✔') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    function openWhatsApp(text, phoneNumber = siteContent.waNumber || WHATSAPP_NUMBER) {
+      const cleaned = String(phoneNumber || WHATSAPP_NUMBER).replace(/\D/g, '');
+      const formattedPhone = cleaned.startsWith('0') ? `2${cleaned}` : (cleaned || WHATSAPP_NUMBER);
+      const url = `https://wa.me/${formattedPhone}?text=${encodeURIComponent(text)}`;
+      const win = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!win) window.location.href = url;
+    }
+
+    function copyPhone(num) {
+      const temp = document.createElement('textarea');
+      temp.value = num;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'absolute';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(`تم نسخ الرقم: ${num}`);
+      } catch (err) {
+        showToast('تعذر النسخ التلقائي', '⚠️');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function copySiteLink() {
+      const url = window.location.href;
+      const temp = document.createElement('textarea');
+      temp.value = url;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'absolute';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ رابط الموقع بنجاح لمشاركته مع العميل');
+      } catch (err) {
+        showToast('تعذر نسخ الرابط تلقائياً', '⚠️');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function renderTicker() {
+      const doubled = [...tickerItems, ...tickerItems];
+      document.getElementById('ticker-track').innerHTML = doubled
+        .map(item => `<span>✦ ${item}</span>`)
+        .join('');
+    }
+
+    function activateService(serviceKey) {
+      activeServiceKey = SERVICE_META[serviceKey] ? serviceKey : 'tickets';
+      const meta = SERVICE_META[activeServiceKey];
+
+      document.querySelectorAll('.service-card-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.service === activeServiceKey);
+      });
+
+      document.getElementById('service-banner-text').textContent = meta.text;
+      document.getElementById('service-banner-pill').textContent = meta.pill;
+
+      document.querySelectorAll('.service-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `panel-${activeServiceKey}`);
+      });
+    }
+
+    function openBookingModal(serviceKey) {
+      activateService(serviceKey);
+      const meta = SERVICE_META[activeServiceKey];
+      const modal = document.getElementById('booking-modal');
+      const body = document.getElementById('booking-modal-body');
+      const panel = document.getElementById(`panel-${activeServiceKey}`);
+      document.getElementById('booking-modal-title').textContent = meta.title;
+      body.appendChild(panel);
+      modal.classList.remove('hidden');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      const host = document.getElementById('service-panels-host');
+      document.querySelectorAll('.service-panel').forEach(panel => host.appendChild(panel));
+      modal.classList.add('hidden');
+    }
+
+    function populateCitySelect(filterText = '') {
+      const select = document.getElementById('tk-city');
+      const prevId = select.value;
+      const q = filterText.trim().toLowerCase();
+      const filtered = cities.filter(c => c.name.toLowerCase().includes(q));
+      const list = filtered.length ? filtered : cities;
+
+      select.innerHTML = list.map(c =>
+        `<option value="${c.id}">${c.name} — ${c.price.toLocaleString()} ج.م</option>`
+      ).join('');
+
+      if (prevId && list.some(c => c.id === prevId)) {
+        select.value = prevId;
+      }
+      updateTicketEstimate();
+    }
+
+    function updateTicketEstimate() {
+      const city = cities.find(c => c.id === document.getElementById('tk-city').value) || cities[0];
+      const seats = Math.max(1, parseInt(document.getElementById('tk-seats').value || '1', 10));
+      const total = city.price * seats;
+      document.getElementById('live-ticket-total').textContent = `${total.toLocaleString()} ج.م`;
+      document.getElementById('tk-city-info').textContent = `المدينة: ${city.name} | المدة التقديرية: ${city.duration} | سعر المقعد: ${city.price.toLocaleString()} ج.م`;
+    }
+
+    function renderSudanCitiesGrid() {
+      document.getElementById('sudan-cities-grid').innerHTML = cities.map(c => `
+        <button type="button" onclick="selectCityForBooking('${c.id}')" class="glass-card p-3 text-right hover:border-sky-400 transition">
+          <div class="text-sm font-black text-white">${c.name}</div>
+          <div class="text-xs font-extrabold text-sky-400 mt-1">${c.price.toLocaleString()} ج.م</div>
+        </button>
+      `).join('');
+    }
+
+    function selectCityForBooking(cityId) {
+      closeBookingModal();
+      activateService('tickets');
+      document.getElementById('tk-city-search').value = '';
+      populateCitySelect('');
+      document.getElementById('tk-city').value = cityId;
+      updateTicketEstimate();
+      document.getElementById('services-section').scrollIntoView({ behavior: 'smooth' });
+      showToast('تم اختيار المدينة في نموذج الحجز');
+    }
+
+    function renderShippingCategories() {
+      document.getElementById('shipping-categories-grid').innerHTML = shippingCategories.map(cat => {
+        const customImg = categoryImages[cat.id];
+        const fallbackImg = cat.imgUrl || ILLUSTRATIONS.cargo;
+        return `
+          <div class="glass-card overflow-hidden flex flex-col">
+            <div class="relative h-36 bg-[#090D16] border-b border-slate-800 overflow-hidden">
+              <img
+                src="${customImg || fallbackImg}"
+                alt="${cat.title}"
+                class="w-full h-full object-cover"
+              />
+              <label class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-slate-950/90 border border-sky-400/50 text-[10px] font-bold text-sky-300 cursor-pointer">
+                تغيير الصورة
+                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload('cat', '${cat.id}', this)" />
+              </label>
+            </div>
+            <div class="p-4 flex-1">
+              <h4 class="text-sm font-black text-sky-300 mb-3">${cat.title}</h4>
+              <table class="w-full text-xs">
+                <tbody class="divide-y divide-slate-800">
+                  ${cat.items.map(([item, price]) => `
+                    <tr>
+                      <td class="py-1.5 text-slate-200">${item}</td>
+                      <td class="py-1.5 text-left font-extrabold text-sky-300">${price} ج.م</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderArticlesGrid() {
+      document.getElementById('articles-grid').innerHTML = editorialArticles.map(art => {
+        const customImg = articleImages[art.id];
+        const defaultArt = EDITORIAL_ARTICLES.find(a => a.id === art.id);
+        const activeImg = customImg || art.imgUrl || (defaultArt ? defaultArt.imgUrl : ILLUSTRATIONS.artExpress);
+        return `
+          <article class="glass-card overflow-hidden flex flex-col">
+            <div class="relative h-44 bg-[#090D16] border-b border-slate-800 overflow-hidden">
+              <img
+                src="${activeImg}"
+                alt="${art.title}"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-full bg-slate-950/90 border border-sky-400/50 text-[10px] font-extrabold text-sky-300">${art.badge}</span>
+              <label class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-slate-950/90 border border-sky-400/50 text-[10px] font-bold text-sky-300 cursor-pointer">
+                تغيير الصورة
+                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload('art', '${art.id}', this)" />
+              </label>
+            </div>
+            <div class="p-5 space-y-2 flex-1">
+              <h4 class="text-base font-black text-white">${art.title}</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">${art.body}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function handleImageUpload(kind, id, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          if (kind === 'cat') {
+            categoryImages[id] = reader.result;
+            localStorage.setItem('an_cat_images_v4', JSON.stringify(categoryImages));
+            renderShippingCategories();
+          } else {
+            articleImages[id] = reader.result;
+            localStorage.setItem('an_art_images_v4', JSON.stringify(articleImages));
+            renderArticlesGrid();
+          }
+          showToast('تم حفظ الصورة');
+        } catch (err) {
+          showToast('تعذر حفظ الصورة (حجم كبير)', '⚠️');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function buildTicketWhatsAppMessage(ticket) {
+      return `*تذكرة سفر إلكترونية - أولاد النيل × عبدونتود*\n` +
+        `رقم التذكرة: ${ticket.id}\n` +
+        `اسم المسافر: ${ticket.name}\n` +
+        `الهاتف: ${ticket.phone}\n` +
+        `جهة المغادرة: ${ticket.departure}\n` +
+        `الوجهة: ${ticket.city}\n` +
+        `تاريخ السفر: ${ticket.date}\n` +
+        `عدد المقاعد: ${ticket.seats}\n` +
+        `تفاصيل المقعد: ${ticket.seatSide}\n` +
+        `الإجمالي: ${ticket.total.toLocaleString()} ج.م`;
+    }
+
+    function openTicketModal(ticket) {
+      currentTicket = ticket;
+      document.getElementById('t-id').textContent = ticket.id;
+      document.getElementById('t-barcode').textContent = ticket.id;
+      document.getElementById('t-name').textContent = ticket.name;
+      document.getElementById('t-phone').textContent = ticket.phone;
+      document.getElementById('t-departure').textContent = ticket.departure;
+      document.getElementById('t-city').textContent = ticket.city;
+      document.getElementById('t-date').textContent = ticket.date;
+      document.getElementById('t-seats').textContent = ticket.seats;
+      document.getElementById('t-seat-side').textContent = ticket.seatSide;
+      document.getElementById('t-total').textContent = `${ticket.total.toLocaleString()} ج.م`;
+      document.getElementById('ticket-modal').classList.remove('hidden');
+    }
+
+    function previewLastOrDraftTicket() {
+      if (currentTicket) {
+        openTicketModal(currentTicket);
+        return;
+      }
+      const city = cities.find(c => c.id === document.getElementById('tk-city').value) || cities[0];
+      const seats = Math.max(1, parseInt(document.getElementById('tk-seats').value || '1', 10));
+      openTicketModal({
+        id: 'AN-2027-DRAFT',
+        name: document.getElementById('tk-name').value.trim() || 'مسافر تجريبي',
+        phone: document.getElementById('tk-phone').value.trim() || '01156918664',
+        departure: document.getElementById('tk-departure').value,
+        city: city.name,
+        date: document.getElementById('tk-date').value || new Date().toISOString().slice(0, 10),
+        seats,
+        seatSide: document.getElementById('tk-seat-side').value,
+        total: city.price * seats
+      });
+    }
+
+    function closeAllSocialPopovers() {
+      const socialMenu = document.getElementById('social-menu');
+      const socialToggle = document.getElementById('social-menu-toggle');
+      const headerPopover = document.getElementById('header-social-popover');
+      const headerBtn = document.getElementById('header-social-btn');
+      if (socialMenu) {
+        socialMenu.classList.add('hidden');
+        socialMenu.classList.remove('flex');
+      }
+      if (socialToggle) socialToggle.setAttribute('aria-expanded', 'false');
+      if (headerPopover) {
+        headerPopover.classList.add('hidden');
+        headerPopover.classList.remove('flex');
+      }
+      if (headerBtn) headerBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    const socialToggle = document.getElementById('social-menu-toggle');
+    if (socialToggle) {
+      socialToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const socialMenu = document.getElementById('social-menu');
+        const willOpen = socialMenu.classList.contains('hidden');
+        closeAllSocialPopovers();
+        socialMenu.classList.toggle('hidden', !willOpen);
+        socialMenu.classList.toggle('flex', willOpen);
+        socialToggle.setAttribute('aria-expanded', String(willOpen));
+      });
+    }
+
+    const headerSocialBtn = document.getElementById('header-social-btn');
+    if (headerSocialBtn) {
+      headerSocialBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const headerPopover = document.getElementById('header-social-popover');
+        if (!headerPopover) return;
+        const willOpen = headerPopover.classList.contains('hidden');
+        closeAllSocialPopovers();
+        headerPopover.classList.toggle('hidden', !willOpen);
+        headerPopover.classList.toggle('flex', willOpen);
+        headerSocialBtn.setAttribute('aria-expanded', String(willOpen));
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const dock = document.getElementById('social-dock');
+      const headerWrap = document.getElementById('header-social-wrap');
+      if ((!dock || !dock.contains(e.target)) && (!headerWrap || !headerWrap.contains(e.target))) {
+        closeAllSocialPopovers();
+      }
+    });
+
+    const I18N = {
+      ar: {
+        title: 'أولاد النيل للشحن والسفريات × عبدونتود | حجز التذاكر والشحن',
+        langBtn: 'EN',
+        workflowTitle: 'آلية العمل المعتمدة',
+        lookupTitle: 'استعلام سريع عن تذكرة',
+        lookupDesc: 'ابحث برقم التذكرة (مثال: AN-2027-0001) أو اسم المسافر المحفوظ محلياً.',
+        lookupBtn: 'بحث',
+        reviewsHeading: 'تقييمات <span class="gold-text">العملاء</span>',
+        reviewsSubtitle: 'آراء حقيقية للمسافرين وأصحاب الشحنات بين مصر والسودان.',
+        revNameLabel: 'الاسم *',
+        revCityLabel: 'المدينة / الخدمة',
+        revRatingLabel: 'التقييم',
+        revCommentPh: 'اكتب تجربتك مع الحجز أو الشحن...',
+        revSubmitBtn: 'إضافة التقييم'
+      },
+      en: {
+        title: 'Awlad Al-Nile Shipping & Travel × Abdontood | Booking & Cargo',
+        langBtn: 'عربي',
+        workflowTitle: 'Certified Operating Workflow',
+        lookupTitle: 'Instant Ticket Lookup',
+        lookupDesc: 'Search by ticket ID (e.g. AN-2027-0001) or passenger name saved locally.',
+        lookupBtn: 'Search',
+        reviewsHeading: 'Verified Customer <span class="gold-text">Reviews</span>',
+        reviewsSubtitle: 'Real feedback from travelers and cargo clients between Egypt and Sudan.',
+        revNameLabel: 'Full Name *',
+        revCityLabel: 'City / Service',
+        revRatingLabel: 'Rating',
+        revCommentPh: 'Share your booking or shipping experience...',
+        revSubmitBtn: 'Submit Review'
+      }
+    };
+
+    function applyLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'ar';
+      localStorage.setItem('an_lang_v1', currentLang);
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'en' ? 'ltr' : 'rtl';
+      document.title = t.title;
+      const langBtn = document.getElementById('lang-toggle-btn');
+      if (langBtn) langBtn.textContent = t.langBtn;
+      document.getElementById('workflow-title').textContent = t.workflowTitle;
+      document.getElementById('lookup-title').textContent = t.lookupTitle;
+      document.getElementById('lookup-desc').textContent = t.lookupDesc;
+      document.getElementById('ticket-lookup-btn').textContent = t.lookupBtn;
+      document.getElementById('reviews-heading').innerHTML = t.reviewsHeading;
+      document.getElementById('reviews-subtitle').textContent = t.reviewsSubtitle;
+      document.getElementById('rev-name-label').textContent = t.revNameLabel;
+      document.getElementById('rev-city-label').textContent = t.revCityLabel;
+      document.getElementById('rev-rating-label').textContent = t.revRatingLabel;
+      document.getElementById('rev-comment').placeholder = t.revCommentPh;
+      document.getElementById('rev-submit-btn').textContent = t.revSubmitBtn;
+      renderReviews();
+    }
+
+    function renderReviews() {
+      const grid = document.getElementById('reviews-grid');
+      const avg = reviews.length ? (reviews.reduce((s, r) => s + Number(r.rating || 5), 0) / reviews.length).toFixed(1) : '5.0';
+      document.getElementById('avg-rating-value').textContent = avg;
+      document.getElementById('reviews-count-label').textContent = currentLang === 'en'
+        ? `${reviews.length} verified reviews`
+        : `${reviews.length} تقييمات معتمدة`;
+      grid.innerHTML = reviews.map(r => {
+        const stars = '★'.repeat(Number(r.rating || 5)) + '☆'.repeat(Math.max(0, 5 - Number(r.rating || 5)));
+        return `
+          <div class="glass-card p-5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-black text-white">${r.name}</div>
+              <div class="text-amber-400 text-xs tracking-wider">${stars}</div>
+            </div>
+            <div class="text-[11px] text-sky-300 font-bold">${r.city || 'Egypt ⇄ Sudan'}</div>
+            <p class="text-xs text-slate-300 leading-relaxed">${r.comment}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const langToggleBtn = document.getElementById('lang-toggle-btn');
+    if (langToggleBtn) {
+      langToggleBtn.addEventListener('click', () => {
+        applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+      });
+    }
+
+    document.getElementById('review-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('rev-name').value.trim();
+      const city = document.getElementById('rev-city').value.trim();
+      const rating = Number(document.getElementById('rev-rating').value || 5);
+      const comment = document.getElementById('rev-comment').value.trim();
+      if (!name || !comment) return;
+      reviews.unshift({ name, city, rating, comment });
+      localStorage.setItem('an_reviews_v1', JSON.stringify(reviews));
+      e.target.reset();
+      renderReviews();
+      showToast(currentLang === 'en' ? 'Review added' : 'تمت إضافة تقييمك بنجاح');
+    });
+
+    document.getElementById('ticket-lookup-btn').addEventListener('click', () => {
+      const q = document.getElementById('ticket-lookup-input').value.trim().toLowerCase();
+      const resEl = document.getElementById('ticket-lookup-result');
+      if (!q) return;
+      const found = bookings.find(b => String(b.id).toLowerCase().includes(q) || String(b.name).toLowerCase().includes(q));
+      resEl.classList.remove('hidden');
+      if (!found) {
+        resEl.textContent = currentLang === 'en'
+          ? 'No matching ticket found in local records. Contact WhatsApp 01156918664.'
+          : 'لم يتم العثور على تذكرة مطابقة في السجل المحلي. يمكنك التواصل عبر واتساب 01156918664.';
+        return;
+      }
+      resEl.innerHTML = `<div class="flex items-center justify-between gap-2"><div><strong>${found.id}</strong> — ${found.name} (${found.city})</div><button type="button" onclick='openTicketModal(${JSON.stringify(found).replace(/'/g, "&#39;")})' class="text-sky-400 font-bold hover:underline">${currentLang === 'en' ? 'Open' : 'فتح'}</button></div>`;
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllSocialPopovers();
+        closeBookingModal();
+        document.getElementById('ticket-modal').classList.add('hidden');
+        document.getElementById('admin-modal').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('tk-city-search').addEventListener('input', e => populateCitySelect(e.target.value));
+    document.getElementById('tk-city').addEventListener('change', updateTicketEstimate);
+    document.getElementById('tk-seats').addEventListener('input', updateTicketEstimate);
+
+    document.getElementById('panel-tickets').addEventListener('submit', e => {
+      e.preventDefault();
+      const city = cities.find(c => c.id === document.getElementById('tk-city').value) || cities[0];
+      const seats = Math.max(1, parseInt(document.getElementById('tk-seats').value || '1', 10));
+      const ticket = {
+        id: `AN-2027-${String(bookings.length + 1).padStart(4, '0')}`,
+        name: document.getElementById('tk-name').value.trim(),
+        phone: document.getElementById('tk-phone').value.trim(),
+        departure: document.getElementById('tk-departure').value,
+        city: city.name,
+        date: document.getElementById('tk-date').value,
+        seats,
+        seatSide: document.getElementById('tk-seat-side').value,
+        notes: document.getElementById('tk-notes').value.trim(),
+        total: city.price * seats
+      };
+      bookings.unshift(ticket);
+      localStorage.setItem('an_bookings_v4', JSON.stringify(bookings));
+      closeBookingModal();
+      openTicketModal(ticket);
+      renderAdminBookings();
+      openWhatsApp(buildTicketWhatsAppMessage(ticket));
+    });
+
+    document.getElementById('panel-express').addEventListener('submit', e => {
+      e.preventDefault();
+      openWhatsApp(`*طلب شحن سريع بالباص (7–10 أيام)*\nالمرسل: ${document.getElementById('exp-name').value}\nالهاتف: ${document.getElementById('exp-phone').value}\nالنوع: ${document.getElementById('exp-type').value}\nالعدد: ${document.getElementById('exp-count').value}\nالوزن: ${document.getElementById('exp-weight').value}`);
+    });
+
+    document.getElementById('panel-security').addEventListener('submit', e => {
+      e.preventDefault();
+      openWhatsApp(`*طلب موافقة أمنية*\nالاسم: ${document.getElementById('sec-name').value}\nالهاتف: ${document.getElementById('sec-phone').value}\nالمسار: ${document.getElementById('sec-type').value}`);
+    });
+
+    document.getElementById('fur-home-visit').addEventListener('change', e => document.getElementById('fur-address-wrap').classList.toggle('hidden', !e.target.checked));
+
+    document.getElementById('panel-furniture').addEventListener('submit', e => {
+      e.preventDefault();
+      const visit = document.getElementById('fur-home-visit').checked;
+      const addr = document.getElementById('fur-address').value.trim();
+      openWhatsApp(`*طلب فك وتغليف ونقل أثاث*\nالاسم: ${document.getElementById('fur-name').value}\nالهاتف: ${document.getElementById('fur-phone').value}\nالخدمة: ${document.getElementById('fur-service').value}\nمعاينة منزلية: ${visit ? `نعم (${addr || 'لم يحدد'})` : 'لا'}\nالتفاصيل: ${document.getElementById('fur-details').value}`);
+    });
+
+    document.getElementById('print-ticket-btn').addEventListener('click', () => window.print());
+    document.getElementById('wa-ticket-btn').addEventListener('click', () => { if (currentTicket) openWhatsApp(buildTicketWhatsAppMessage(currentTicket)); });
+    document.getElementById('close-ticket-modal').addEventListener('click', () => document.getElementById('ticket-modal').classList.add('hidden'));
+
+    const adminModal = document.getElementById('admin-modal');
+    document.getElementById('open-admin-btn').addEventListener('click', () => adminModal.classList.remove('hidden'));
+    document.getElementById('close-admin-modal').addEventListener('click', () => adminModal.classList.add('hidden'));
+
+    document.getElementById('admin-pin-submit').addEventListener('click', () => {
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      if (!ADMIN_PINS.includes(pin)) return document.getElementById('admin-pin-error').classList.remove('hidden');
+      document.getElementById('admin-pin-error').classList.add('hidden');
+      document.getElementById('admin-pin-screen').classList.add('hidden');
+      document.getElementById('admin-dashboard').classList.remove('hidden');
+      document.getElementById('admin-logout-btn').classList.remove('hidden');
+      renderAdminBookings();
+      renderAdminPrices();
+      renderAdminShipping();
+      renderAdminContent();
+      renderRoyalThemesGrid();
+      document.getElementById('admin-ticker-input').value = tickerItems.join(' | ');
+    });
+
+    document.getElementById('admin-logout-btn').addEventListener('click', () => {
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-dashboard').classList.add('hidden');
+      document.getElementById('admin-logout-btn').classList.add('hidden');
+      document.getElementById('admin-pin-screen').classList.remove('hidden');
+    });
+
+    function renderAdminBookings() {
+      document.getElementById('admin-bookings-count').textContent = bookings.length;
+      document.getElementById('admin-bookings-tbody').innerHTML = bookings.map((b, idx) => `
+        <tr>
+          <td class="p-3 font-mono" dir="ltr">${b.id}</td>
+          <td class="p-3 font-bold">${b.name}</td>
+          <td class="p-3">${b.city} (${b.departure})</td>
+          <td class="p-3 font-bold text-sky-300">${b.total.toLocaleString()} ج.م</td>
+          <td class="p-3 text-center"><button type="button" onclick="deleteBooking(${idx})" class="px-2.5 py-1 rounded bg-red-600/30 text-red-200 text-xs">حذف</button></td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" class="p-4 text-center text-slate-400">لا توجد حجوزات بعد</td></tr>';
+    }
+
+    function deleteBooking(idx) {
+      bookings.splice(idx, 1);
+      localStorage.setItem('an_bookings_v4', JSON.stringify(bookings));
+      renderAdminBookings();
+    }
+
+    function renderAdminPrices() {
+      document.getElementById('admin-prices-grid').innerHTML = cities.map(c => `
+        <div class="bg-[#090D16] border border-slate-800 rounded-xl p-2.5">
+          <div class="text-xs font-bold text-sky-300 mb-1">${c.name}</div>
+          <input type="number" data-city-price="${c.id}" value="${c.price}" class="input-luxury w-full px-2 py-1.5 text-xs font-bold" />
+        </div>
+      `).join('');
+    }
+
+    function renderAdminShipping() {
+      document.getElementById('admin-shipping-grid').innerHTML = shippingCategories.map((cat, cIdx) => `
+        <div class="bg-[#090D16] border border-slate-800 rounded-2xl p-3 space-y-2">
+          <div class="text-xs font-black text-sky-300">${cat.title}</div>
+          ${cat.items.map(([item, price], iIdx) => `
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="text-slate-300 truncate">${item}</span>
+              <input type="text" data-ship-cat="${cIdx}" data-ship-item="${iIdx}" value="${price}" class="input-luxury w-24 px-2 py-1 text-left font-bold" />
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function renderAdminContent() {
+      document.getElementById('admin-hero-title').value = siteContent.heroTitle;
+      document.getElementById('admin-hero-desc').value = siteContent.heroDesc;
+      document.getElementById('admin-wa-number').value = siteContent.waNumber;
+      document.getElementById('admin-articles-grid').innerHTML = editorialArticles.map((art, idx) => `
+        <div class="bg-[#090D16] border border-slate-800 rounded-2xl p-3 space-y-2">
+          <input type="text" data-art-title="${idx}" value="${art.title}" class="input-luxury w-full px-2.5 py-1.5 text-xs font-bold" />
+          <textarea rows="3" data-art-body="${idx}" class="input-luxury w-full px-2.5 py-1.5 text-xs">${art.body}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function applySiteContent() {
+      const heroH2 = document.querySelector('section.relative h2');
+      const heroP = document.querySelector('section.relative p');
+      if (heroH2) heroH2.innerHTML = `${siteContent.heroTitle} <span class="gold-text">أولاد النيل</span>`;
+      if (heroP) heroP.textContent = siteContent.heroDesc;
+    }
+
+    document.getElementById('save-shipping-btn').addEventListener('click', () => {
+      document.querySelectorAll('[data-ship-cat]').forEach(inp => {
+        const cIdx = Number(inp.dataset.shipCat);
+        const iIdx = Number(inp.dataset.shipItem);
+        if (shippingCategories[cIdx] && shippingCategories[cIdx].items[iIdx]) shippingCategories[cIdx].items[iIdx][1] = inp.value.trim() || '0';
+      });
+      localStorage.setItem('an_shipping_v4', JSON.stringify(shippingCategories));
+      renderShippingCategories();
+      showToast('تم حفظ أسعار الشحن');
+    });
+
+    document.getElementById('reset-shipping-btn').addEventListener('click', () => {
+      shippingCategories = JSON.parse(JSON.stringify(SHIPPING_CATEGORIES));
+      localStorage.setItem('an_shipping_v4', JSON.stringify(shippingCategories));
+      renderAdminShipping();
+      renderShippingCategories();
+      showToast('تمت استعادة أسعار الشحن');
+    });
+
+    document.getElementById('save-content-btn').addEventListener('click', () => {
+      siteContent.heroTitle = document.getElementById('admin-hero-title').value.trim() || siteContent.heroTitle;
+      siteContent.heroDesc = document.getElementById('admin-hero-desc').value.trim() || siteContent.heroDesc;
+      siteContent.waNumber = document.getElementById('admin-wa-number').value.replace(/\D/g, '') || WHATSAPP_NUMBER;
+      document.querySelectorAll('[data-art-title]').forEach(inp => { if (editorialArticles[Number(inp.dataset.artTitle)]) editorialArticles[Number(inp.dataset.artTitle)].title = inp.value.trim(); });
+      document.querySelectorAll('[data-art-body]').forEach(inp => { if (editorialArticles[Number(inp.dataset.artBody)]) editorialArticles[Number(inp.dataset.artBody)].body = inp.value.trim(); });
+      localStorage.setItem('an_content_v4', JSON.stringify(siteContent));
+      localStorage.setItem('an_articles_v4', JSON.stringify(editorialArticles));
+      applySiteContent();
+      renderArticlesGrid();
+      showToast('تم حفظ المحتوى');
+    });
+
+    document.getElementById('reset-content-btn').addEventListener('click', () => {
+      editorialArticles = JSON.parse(JSON.stringify(EDITORIAL_ARTICLES));
+      siteContent = {
+        heroTitle: 'رحلات منظمة وشحن موثوق بمعايير حديثة',
+        heroDesc: 'بالتضامن مع الوكيل الرسمي في السودان شركة عبدونتود للخدمات اللوجستية والنقل المشترك: حجز تذاكر السفر، شحن سريع بالباص (7 إلى 10 أيام بحسب مدة التخليص)، إنهاء الموافقات الأمنية، وفك وتغليف ونقل الأثاث من الباب إلى الباب.',
+        waNumber: WHATSAPP_NUMBER
+      };
+      localStorage.removeItem('an_content_v4');
+      localStorage.removeItem('an_articles_v4');
+      applySiteContent();
+      renderAdminContent();
+      renderArticlesGrid();
+      showToast('تمت استعادة النصوص');
+    });
+
+    document.getElementById('save-prices-btn').addEventListener('click', () => {
+      document.querySelectorAll('[data-city-price]').forEach(inp => {
+        const city = cities.find(c => c.id === inp.dataset.cityPrice);
+        if (city) city.price = Math.max(0, parseInt(inp.value || '0', 10));
+      });
+      localStorage.setItem('an_cities_v4', JSON.stringify(cities));
+      populateCitySelect(document.getElementById('tk-city-search').value);
+      renderSudanCitiesGrid();
+      showToast('تم حفظ أسعار المدن');
+    });
+
+    document.getElementById('reset-prices-btn').addEventListener('click', () => {
+      cities = DEFAULT_CITIES.map(c => ({ ...c }));
+      localStorage.setItem('an_cities_v4', JSON.stringify(cities));
+      renderAdminPrices();
+      populateCitySelect(document.getElementById('tk-city-search').value);
+      renderSudanCitiesGrid();
+      showToast('تمت استعادة الأسعار');
+    });
+
+    document.getElementById('save-ticker-btn').addEventListener('click', () => {
+      const parts = document.getElementById('admin-ticker-input').value.split('|').map(s => s.trim()).filter(Boolean);
+      if (!parts.length) return;
+      tickerItems = parts;
+      localStorage.setItem('an_ticker_v4', JSON.stringify(tickerItems));
+      renderTicker();
+      showToast('تم تحديث شريط الأخبار');
+    });
+
+    function applyThemeConfig(cfg) {
+      const safe = {
+        id: cfg.id || 'custom',
+        bg: cfg.bg || '#090D16',
+        font: cfg.font || '#F8FAFC',
+        accent: cfg.accent || '#38BDF8',
+        fontFamily: cfg.fontFamily || "'Cairo', sans-serif"
+      };
+      document.documentElement.style.setProperty('--page-bg', safe.bg);
+      document.documentElement.style.setProperty('--page-font', safe.font);
+      document.documentElement.style.setProperty('--accent-color', safe.accent);
+      document.body.classList.add('royal-theme-active');
+      document.body.style.backgroundColor = safe.bg;
+      document.body.style.color = safe.font;
+      document.body.style.fontFamily = safe.fontFamily;
+      document.body.style.backgroundImage =
+        `radial-gradient(ellipse 80% 45% at 50% -10%, ${safe.accent}2b, transparent 65%),` +
+        `radial-gradient(ellipse 50% 35% at 90% 25%, ${safe.accent}17, transparent 60%)`;
+      localStorage.setItem('an_theme_cfg_v1', JSON.stringify(safe));
+    }
+
+    function renderRoyalThemesGrid() {
+      const saved = JSON.parse(localStorage.getItem('an_theme_cfg_v1') || 'null');
+      const activeId = saved ? saved.id : 'obsidian-sky';
+      document.getElementById('royal-themes-grid').innerHTML = ROYAL_DARK_THEMES.map(t => `
+        <button type="button" onclick="selectRoyalTheme('${t.id}')" class="rounded-xl p-2.5 text-right border transition ${activeId === t.id ? 'border-sky-400 bg-sky-500/15' : 'border-slate-800 bg-[#090D16] hover:border-slate-600'}">
+          <div class="flex items-center justify-between gap-1.5 mb-1.5">
+            <span class="text-xs font-black text-white">${t.name}</span>
+            <span class="w-4 h-4 rounded-full border border-white/20" style="background:${t.accent}"></span>
+          </div>
+          <div class="h-2 rounded-full overflow-hidden flex">
+            <span class="w-2/3" style="background:${t.bg}"></span>
+            <span class="w-1/3" style="background:${t.accent}"></span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function selectRoyalTheme(themeId) {
+      const preset = ROYAL_DARK_THEMES.find(t => t.id === themeId);
+      if (!preset) return;
+      const fontFamily = document.getElementById('theme-font-family').value || "'Cairo', sans-serif";
+      document.getElementById('theme-bg-color').value = preset.bg;
+      document.getElementById('theme-font-color').value = preset.font;
+      applyThemeConfig({ ...preset, fontFamily });
+      renderRoyalThemesGrid();
+      showToast(`تم تطبيق مظهر: ${preset.name}`);
+    }
+
+    function setFontColorPreset(hexColor) {
+      const fontInput = document.getElementById('theme-font-color');
+      if (fontInput) fontInput.value = hexColor;
+      const bg = document.getElementById('theme-bg-color').value;
+      const fontFamily = document.getElementById('theme-font-family').value;
+      const saved = JSON.parse(localStorage.getItem('an_theme_cfg_v1') || 'null') || {};
+      applyThemeConfig({
+        id: saved.id || 'custom-gold-font',
+        bg,
+        font: hexColor,
+        accent: '#EAB308',
+        fontFamily
+      });
+      showToast('تم تطبيق الخط الذهبي');
+    }
+
+    document.getElementById('save-theme-btn').addEventListener('click', () => {
+      const bg = document.getElementById('theme-bg-color').value;
+      const font = document.getElementById('theme-font-color').value;
+      const fontFamily = document.getElementById('theme-font-family').value;
+      const matched = ROYAL_DARK_THEMES.find(t => t.bg.toLowerCase() === bg.toLowerCase());
+      applyThemeConfig({
+        id: matched ? matched.id : 'custom',
+        bg,
+        font,
+        accent: matched ? matched.accent : '#38BDF8',
+        fontFamily
+      });
+      renderRoyalThemesGrid();
+      showToast('تم حفظ وتطبيق ألوان الصفحة والخط');
+    });
+
+    document.getElementById('reset-theme-btn').addEventListener('click', () => {
+      localStorage.removeItem('an_theme_cfg_v1');
+      const def = ROYAL_DARK_THEMES[0];
+      document.getElementById('theme-bg-color').value = def.bg;
+      document.getElementById('theme-font-color').value = def.font;
+      document.getElementById('theme-font-family').value = "'Cairo', sans-serif";
+      applyThemeConfig({ ...def, fontFamily: "'Cairo', sans-serif" });
+      renderRoyalThemesGrid();
+      showToast('تمت استعادة المظهر الافتراضي');
+    });
+
+    (function init() {
+      const savedTheme = JSON.parse(localStorage.getItem('an_theme_cfg_v1') || 'null');
+      if (savedTheme) {
+        document.getElementById('theme-bg-color').value = savedTheme.bg || '#071A14';
+        document.getElementById('theme-font-color').value = savedTheme.font || '#FACC15';
+        document.getElementById('theme-font-family').value = savedTheme.fontFamily || "'Cairo', sans-serif";
+        applyThemeConfig(savedTheme);
+      } else {
+        applyThemeConfig({ id: 'dark-green', bg: '#071A14', font: '#F8FAFC', accent: '#EAB308', fontFamily: "'Cairo', sans-serif" });
+      }
+      document.getElementById('tk-date').valueAsDate = new Date();
+      applyPageIllustrations();
+      applySiteContent();
+      renderTicker();
+      activateService('tickets');
+      populateCitySelect('');
+      renderSudanCitiesGrid();
+      renderShippingCategories();
+      renderArticlesGrid();
+      renderReviews();
+      applyLanguage(currentLang);
+    })();
+  </script>
+</body>
+</html>
