@@ -1417,7 +1417,7 @@
     function renderTicker() {
       const doubled = [...tickerItems, ...tickerItems];
       document.getElementById('ticker-track').innerHTML = doubled
-        .map(item => `<span>✦ ${escapeHtml(item)}</span>`)
+        .map(item => `<span>✦ ${escapeHtml(localizedText(item))}</span>`)
         .join('');
     }
 
@@ -1485,11 +1485,13 @@
       const select = document.getElementById('tk-city');
       const prevId = select.value;
       const q = filterText.trim().toLowerCase();
-      const filtered = cities.filter(c => c.name.toLowerCase().includes(q));
+      const filtered = cities.filter(c =>
+        c.name.toLowerCase().includes(q) || localizedText(c.name).toLowerCase().includes(q)
+      );
       const list = filtered.length ? filtered : cities;
 
       select.innerHTML = list.map(c =>
-        `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} — ${Number(c.price || 0).toLocaleString()} ج.م</option>`
+        `<option value="${escapeHtml(c.id)}">${escapeHtml(localizedText(c.name))} — ${Number(c.price || 0).toLocaleString()} ${currentLang === 'en' ? 'EGP' : 'ج.م'}</option>`
       ).join('');
 
       if (prevId && list.some(c => c.id === prevId)) {
@@ -1502,15 +1504,17 @@
       const city = cities.find(c => c.id === document.getElementById('tk-city').value) || cities[0];
       const seats = Math.max(1, parseInt(document.getElementById('tk-seats').value || '1', 10));
       const total = Number(city.price || 0) * seats;
-      document.getElementById('live-ticket-total').textContent = `${total.toLocaleString()} ج.م`;
-      document.getElementById('tk-city-info').textContent = `المدينة: ${city.name} | المدة التقديرية: ${city.duration} | سعر المقعد: ${Number(city.price || 0).toLocaleString()} ج.م`;
+      document.getElementById('live-ticket-total').textContent = `${total.toLocaleString()} ${currentLang === 'en' ? 'EGP' : 'ج.م'}`;
+      document.getElementById('tk-city-info').textContent = currentLang === 'en'
+        ? `City: ${localizedText(city.name)} | Estimated duration: ${localizedText(city.duration)} | Seat price: ${Number(city.price || 0).toLocaleString()} EGP`
+        : `المدينة: ${city.name} | المدة التقديرية: ${city.duration} | سعر المقعد: ${Number(city.price || 0).toLocaleString()} ج.م`;
     }
 
     function renderSudanCitiesGrid() {
       document.getElementById('sudan-cities-grid').innerHTML = cities.map(c => `
         <button type="button" onclick="selectCityForBooking('${escapeHtml(c.id)}')" class="glass-card p-3 text-right hover:border-sky-400 transition">
-          <div class="text-sm font-black text-white">${escapeHtml(c.name)}</div>
-          <div class="text-xs font-extrabold text-sky-400 mt-1">${Number(c.price || 0).toLocaleString()} ج.م</div>
+          <div class="text-sm font-black text-white">${escapeHtml(localizedText(c.name))}</div>
+          <div class="text-xs font-extrabold text-sky-400 mt-1">${Number(c.price || 0).toLocaleString()} ${currentLang === 'en' ? 'EGP' : 'ج.م'}</div>
         </button>
       `).join('');
     }
@@ -1537,9 +1541,9 @@
       const filteredCats = shippingCategories
         .map(cat => {
           if (!q) return cat;
-          const catMatch = String(cat.title).toLowerCase().includes(q);
+          const catMatch = String(cat.title).toLowerCase().includes(q) || localizedText(cat.title).toLowerCase().includes(q);
           const matchedItems = catMatch ? cat.items : cat.items.filter(([item, price]) =>
-            String(item).toLowerCase().includes(q) || String(price).toLowerCase().includes(q)
+            String(item).toLowerCase().includes(q) || localizedText(item).toLowerCase().includes(q) || String(price).toLowerCase().includes(q)
           );
           return matchedItems.length ? { ...cat, items: matchedItems } : null;
         })
@@ -1547,42 +1551,45 @@
 
       const grid = document.getElementById('shipping-categories-grid');
       if (!filteredCats.length) {
-        grid.innerHTML = `<div class="md:col-span-2 lg:col-span-3 glass-card p-6 text-center text-sm text-slate-300">لا توجد نتائج مطابقة لـ «${escapeHtml(filterText)}». يمكنك الاستفسار مباشرة عبر واتساب 01156918664.</div>`;
+        grid.innerHTML = currentLang === 'en'
+          ? `<div class="md:col-span-2 lg:col-span-3 glass-card p-6 text-center text-sm text-slate-300">No matches for “${escapeHtml(filterText)}”. Contact us on WhatsApp 01156918664 for help.</div>`
+          : `<div class="md:col-span-2 lg:col-span-3 glass-card p-6 text-center text-sm text-slate-300">لا توجد نتائج مطابقة لـ «${escapeHtml(filterText)}». يمكنك الاستفسار مباشرة عبر واتساب 01156918664.</div>`;
         return;
       }
 
       grid.innerHTML = filteredCats.map(cat => {
         const customImg = categoryImages[cat.id];
         const fallbackImg = cat.imgUrl || ILLUSTRATIONS.cargo;
+        const categoryTitle = localizedText(cat.title);
         return `
           <div class="glass-card overflow-hidden flex flex-col">
             <div class="relative h-36 bg-[#090D16] border-b border-slate-800 overflow-hidden">
               <img
                 src="${customImg || fallbackImg}"
-                alt="${escapeHtml(cat.title)}"
+                alt="${escapeHtml(categoryTitle)}"
                 class="w-full h-full object-cover"
               />
               <label class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-slate-950/90 border border-sky-400/50 text-[10px] font-bold text-sky-300 cursor-pointer hover:bg-slate-900">
-                تغيير الصورة
+                ${currentLang === 'en' ? 'Change Image' : 'تغيير الصورة'}
                 <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload('cat', '${escapeHtml(cat.id)}', this)" />
               </label>
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between gap-3">
               <div>
-                <h4 class="text-sm font-black text-sky-300 mb-3">${escapeHtml(cat.title)}</h4>
+                <h4 class="text-sm font-black text-sky-300 mb-3">${escapeHtml(categoryTitle)}</h4>
                 <table class="w-full text-xs">
                   <tbody class="divide-y divide-slate-800">
                     ${cat.items.map(([item, price]) => `
                       <tr>
-                        <td class="py-1.5 text-slate-200">${escapeHtml(item)}</td>
-                        <td class="py-1.5 text-left font-extrabold text-sky-300">${escapeHtml(price)} ج.م</td>
+                        <td class="py-1.5 text-slate-200">${escapeHtml(localizedText(item))}</td>
+                        <td class="py-1.5 text-left font-extrabold text-sky-300">${escapeHtml(price)} ${currentLang === 'en' ? 'EGP' : 'ج.م'}</td>
                       </tr>
                     `).join('')}
                   </tbody>
                 </table>
               </div>
               <button type="button" onclick="askCategoryWhatsApp('${escapeHtml(cat.id)}')" class="w-full py-2 rounded-xl text-xs font-bold bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 hover:bg-emerald-500/25 transition">
-                استفسار / حجز هذه الفئة عبر واتساب ↗
+                ${currentLang === 'en' ? 'Enquire or book this category via WhatsApp ↗' : 'استفسار / حجز هذه الفئة عبر واتساب ↗'}
               </button>
             </div>
           </div>
@@ -1595,23 +1602,24 @@
         const customImg = articleImages[art.id];
         const defaultArt = EDITORIAL_ARTICLES.find(a => a.id === art.id);
         const activeImg = customImg || art.imgUrl || (defaultArt ? defaultArt.imgUrl : ILLUSTRATIONS.artExpress);
+        const articleTitle = localizedText(art.title);
         return `
           <article class="glass-card overflow-hidden flex flex-col">
             <div class="relative h-44 bg-[#090D16] border-b border-slate-800 overflow-hidden">
               <img
                 src="${activeImg}"
-                alt="${escapeHtml(art.title)}"
+                alt="${escapeHtml(articleTitle)}"
                 class="w-full h-full object-cover"
               />
-              <span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-full bg-slate-950/90 border border-sky-400/50 text-[10px] font-extrabold text-sky-300">${escapeHtml(art.badge)}</span>
+              <span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-full bg-slate-950/90 border border-sky-400/50 text-[10px] font-extrabold text-sky-300">${escapeHtml(localizedText(art.badge))}</span>
               <label class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-slate-950/90 border border-sky-400/50 text-[10px] font-bold text-sky-300 cursor-pointer hover:bg-slate-900">
-                تغيير الصورة
+                ${currentLang === 'en' ? 'Change Image' : 'تغيير الصورة'}
                 <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload('art', '${escapeHtml(art.id)}', this)" />
               </label>
             </div>
             <div class="p-5 space-y-2 flex-1">
-              <h4 class="text-base font-black text-white">${escapeHtml(art.title)}</h4>
-              <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(art.body)}</p>
+              <h4 class="text-base font-black text-white">${escapeHtml(articleTitle)}</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(localizedText(art.body))}</p>
             </div>
           </article>
         `;
@@ -1663,12 +1671,12 @@
       document.getElementById('t-barcode').textContent = ticket.id;
       document.getElementById('t-name').textContent = ticket.name;
       document.getElementById('t-phone').textContent = ticket.phone;
-      document.getElementById('t-departure').textContent = ticket.departure;
-      document.getElementById('t-city').textContent = ticket.city;
+      document.getElementById('t-departure').textContent = localizedText(ticket.departure);
+      document.getElementById('t-city').textContent = localizedText(ticket.city);
       document.getElementById('t-date').textContent = ticket.date;
       document.getElementById('t-seats').textContent = ticket.seats;
-      document.getElementById('t-seat-side').textContent = ticket.seatSide;
-      document.getElementById('t-total').textContent = `${Number(ticket.total || 0).toLocaleString()} ج.م`;
+      document.getElementById('t-seat-side').textContent = localizedText(ticket.seatSide);
+      document.getElementById('t-total').textContent = `${Number(ticket.total || 0).toLocaleString()} ${currentLang === 'en' ? 'EGP' : 'ج.م'}`;
       const notesWrap = document.getElementById('t-notes-wrap');
       const notesEl = document.getElementById('t-notes');
       if (notesWrap && notesEl) {
@@ -1696,7 +1704,7 @@
       const seats = Math.max(1, parseInt(document.getElementById('tk-seats').value || '1', 10));
       openTicketModal({
         id: 'AN-2027-DRAFT',
-        name: document.getElementById('tk-name').value.trim() || 'مسافر تجريبي',
+        name: document.getElementById('tk-name').value.trim() || (currentLang === 'en' ? 'Sample Passenger' : 'مسافر تجريبي'),
         phone: document.getElementById('tk-phone').value.trim() || '01156918664',
         departure: document.getElementById('tk-departure').value,
         city: city.name,
@@ -1782,8 +1790,12 @@
       expPhotoInput.addEventListener('change', (e) => {
         const f = e.target.files && e.target.files[0];
         document.getElementById('exp-photo-note').textContent = f
-          ? `تم اختيار الصورة: ${f.name} — يُرجى إرفاقها داخل محادثة واتساب.`
-          : 'عند الإرسال يُرجى إرفاق الصورة داخل محادثة واتساب.';
+          ? (currentLang === 'en'
+            ? `Image selected: ${f.name} — Please attach it in the WhatsApp chat.`
+            : `تم اختيار الصورة: ${f.name} — يُرجى إرفاقها داخل محادثة واتساب.`)
+          : (currentLang === 'en'
+            ? 'Please attach the image in the WhatsApp chat when sending.'
+            : 'عند الإرسال يُرجى إرفاق الصورة داخل محادثة واتساب.');
       });
     }
 
@@ -1792,8 +1804,12 @@
       secPhotoInput.addEventListener('change', (e) => {
         const f = e.target.files && e.target.files[0];
         document.getElementById('sec-photo-note').textContent = f
-          ? `تم اختيار المستند: ${f.name} — يُرجى إرفاقه داخل محادثة واتساب.`
-          : 'عند الإرسال يُرجى إرفاق صورة الجواز/المستند داخل محادثة واتساب.';
+          ? (currentLang === 'en'
+            ? `Document selected: ${f.name} — Please attach it in the WhatsApp chat.`
+            : `تم اختيار المستند: ${f.name} — يُرجى إرفاقه داخل محادثة واتساب.`)
+          : (currentLang === 'en'
+            ? 'Please attach the passport/document photo in the WhatsApp chat when sending.'
+            : 'عند الإرسال يُرجى إرفاق صورة الجواز/المستند داخل محادثة واتساب.');
       });
     }
 
@@ -1919,29 +1935,276 @@
       'دنقلا': 'Dongola',
       'مروي': 'Merowe',
       'الفاشر': 'El Fasher',
-      'نيالا': 'Nyala'
+      'نيالا': 'Nyala',
+      'الوكيل الرسمي في السودان:': 'Official agent in Sudan:',
+      'خدمات': 'Services',
+      'الحجز والشحن': 'Booking & Shipping',
+      'تذاكر الركاب': 'Passenger Tickets',
+      'اسم المسافر الكامل *': 'Passenger Full Name *',
+      'رقم الهاتف / واتساب *': 'Phone / WhatsApp Number *',
+      'جهة المغادرة *': 'Departure Location *',
+      'فرع 6 أكتوبر (سنتر المستقبل)': '6th of October Branch (Future Center)',
+      'فرع فيصل (المطبعة - شارع القناوي)': 'Faisal Branch (Al-Matbaa - El-Qenawy Street)',
+      'مكتب أسوان / المعبر': 'Aswan Office / Border Crossing',
+      'شباك (يمين)': 'Window (Right)',
+      'شباك (يسار)': 'Window (Left)',
+      'ممر': 'Aisle',
+      'صف أمامي': 'Front Row',
+      'مقاعد عائلية متجاورة': 'Adjacent Family Seats',
+      'بحث عن مدينة في السودان': 'Search for a city in Sudan',
+      'وجهة الوصول (السودان فقط) *': 'Destination (Sudan only) *',
+      'تاريخ السفر *': 'Travel Date *',
+      'عدد المقاعد *': 'Number of Seats *',
+      'تفاصيل المقعد': 'Seat Preference',
+      'سياسة الارتجاع: خصم 50% ولا تُرد التذكرة نهائياً إلا قبل القيام بـ 24 ساعة.': 'Refund policy: 50% is deducted. Tickets are non-refundable within 24 hours of departure.',
+      'اسم المرسل *': 'Sender Name *',
+      'نوع الشحنة *': 'Shipment Type *',
+      'طرود شخصية وهدايا': 'Personal Parcels and Gifts',
+      'بضائع تجارية': 'Commercial Goods',
+      'مواد غذائية ومعلبات': 'Food and Canned Goods',
+      'أدوية ومستلزمات': 'Medicines and Supplies',
+      'عدد الطرود / الكراتين *': 'Number of Parcels / Boxes *',
+      'الوزن التقديري *': 'Estimated Weight *',
+      'صورة الطرد (اختياري)': 'Parcel Photo (Optional)',
+      'عند الإرسال يُرجى إرفاق الصورة داخل محادثة واتساب.': 'Please attach the photo in the WhatsApp chat when sending.',
+      'إرسال طلب الشحن السريع للواتساب': 'Send Express Shipping Request via WhatsApp',
+      'اسم المسافر *': 'Passenger Name *',
+      'المسار المطلوب *': 'Requested Route *',
+      'موافقة أمنية بر — معبر أرقين': 'Land Security Approval — Arqin Crossing',
+      'موافقة أمنية بر — معبر أشكيت': 'Land Security Approval — Ashkeit Crossing',
+      'موافقة أمنية طيران — مطار القاهرة': 'Air Security Approval — Cairo Airport',
+      'صورة الجواز أو المستند': 'Passport or Document Photo',
+      'عند الإرسال يُرجى إرفاق صورة الجواز/المستند داخل محادثة واتساب.': 'Please attach a passport/document photo in the WhatsApp chat when sending.',
+      'إرسال طلب الموافقة الأمنية للواتساب': 'Send Security Approval Request via WhatsApp',
+      'اسم العميل *': 'Customer Name *',
+      'نوع الخدمة *': 'Service Type *',
+      'فك وتغليف ونقل كامل إلى السودان': 'Dismantling, Packing and Full Transport to Sudan',
+      'شحن أجهزة كهربائية ومنزلية': 'Shipping Electrical and Home Appliances',
+      'شحن غرف نوم ومجالس': 'Shipping Bedroom and Living Room Furniture',
+      'تفاصيل الأثاث والوجهة في السودان *': 'Furniture Details and Destination in Sudan *',
+      'أطلب معاينة منزلية داخل مصر': 'I would like an in-home assessment in Egypt',
+      'إرسال طلب شحن الأثاث للواتساب': 'Send Furniture Shipping Request via WhatsApp',
+      'مدن السودان': 'Sudanese Cities',
+      'والأسعار': 'and Prices',
+      'اضغط على أي مدينة لاختيارها مباشرة في نموذج الحجز.': 'Select any city to add it directly to the booking form.',
+      'حسب الفئة': 'by Category',
+      'جداول استرشادية مع صور توضيحية، وبحث سريع عن أي غرض وإمكانية تغيير صورة كل فئة.': 'Indicative price lists with images, quick item search, and the option to change each category image.',
+      'والملف التعريفي': 'and Company Profile',
+      'الرؤية والرسالة، الخدمات الأساسية، والشحن التجاري مع الوكيل الرسمي': 'Our vision and mission, core services, and commercial shipping with the official agent',
+      'رؤيتنا ورسالتنا': 'Our Vision and Mission',
+      'رؤيتنا:': 'Our Vision:',
+      'أن نكون الخيار الأول والأكثر موثوقية للشحن والسفريات بين مصر والسودان عبر تجربة نقل منظمة ترتكز على الأمان والوضوح.': 'To be the most trusted choice for shipping and travel between Egypt and Sudan through an organized transport experience built on safety and transparency.',
+      'رسالتنا:': 'Our Mission:',
+      'ربط مصر بمختلف مدن السودان بخدمة شحن وسفريات احترافية تحافظ على سلامة المقتنيات.': 'To connect Egypt with cities across Sudan through professional shipping and travel services that keep belongings safe.',
+      'لماذا يختارنا العملاء؟': 'Why Choose Us?',
+      'شراكة رسمية على الأرض مع الوكيل المعتمد في السودان (شركة عبدونتود).': 'An official on-the-ground partnership with our authorized agent in Sudan (Abdontood).',
+      'تغليف دقيق ومتابعة واضحة للشحنات والطرود.': 'Careful packing and clear shipment and parcel tracking.',
+      'تغطية شاملة لـ 18 مدينة وولاية سودانية.': 'Coverage across 18 Sudanese cities and states.',
+      'والشروط': 'and Policies',
+      'إجابات واضحة حول الأمتعة، الاسترجاع، الشحن السريع، والموافقات الأمنية.': 'Clear answers about baggage, refunds, express shipping, and security approvals.',
+      'لديك سؤال آخر؟ واتساب ↗': 'Have another question? WhatsApp ↗',
+      'ما الوزن والأمتعة المسموح بها مع التذكرة؟': 'What baggage is included with a ticket?',
+      'يُسمح لكل مسافر بشنطة كبيرة + شنطة ظهر واحدة. أي عفش إضافي يُحسب بقيمة شحن منفصلة حسب النوع والوزن. يُمنع اصطحاب الحيوانات والمواد المحظورة.': 'Each passenger may bring one large suitcase and one backpack. Extra luggage is charged separately according to type and weight. Animals and prohibited items are not allowed.',
+      'ما سياسة تعديل أو استرجاع التذكرة؟': 'What is the ticket change and refund policy?',
+      'عند طلب استرجاع التذكرة يتم خصم 50% من قيمتها وفق الشروط، ولا تُرد التذكرة نهائياً إلا إذا كان الطلب قبل موعد القيام بـ 24 ساعة على الأقل.': 'Refund requests are subject to a 50% deduction. Tickets are non-refundable unless the request is made at least 24 hours before departure.',
+      'كم يستغرق الشحن السريع بالباص؟': 'How long does express bus shipping take?',
+      'يصل الشحن السريع بالباص خلال 7 إلى 10 أيام تقريباً بحسب مدة التخليص الجمركي في المعابر، ويتم التسليم داخل السودان عبر الوكيل الرسمي شركة عبدونتود.': 'Express bus shipping usually takes 7 to 10 days, depending on customs clearance at the border. Delivery in Sudan is handled by our official agent, Abdontood.',
+      'كيف أتابع حالة شحنتي أو أطلب موافقة أمنية؟': 'How can I track a shipment or request security approval?',
+      'يمكنك متابعة الشحنات عبر': 'You can track shipments through',
+      'بوابة تتبع الشحنة ↗': 'Shipment Tracking Portal ↗',
+      '، وللموافقات الأمنية (معبر أرقين / معبر أشكيت / مطار القاهرة) اختر تبويب «الموافقات الأمنية» وأرسل بياناتك عبر واتساب.': ', or for security approvals (Arqin Crossing / Ashkeit Crossing / Cairo Airport), select the Security Approvals tab and send your details via WhatsApp.',
+      'آراء حقيقية للمسافرين وأصحاب الشحنات بين مصر والسودان.': 'Real feedback from travelers and shipping customers between Egypt and Sudan.',
+      'المدينة / الخدمة': 'City / Service',
+      'التقييم': 'Rating',
+      'أرقام التواصل المباشرة ومواقع المكاتب المعتمدة': 'Direct contact numbers and approved office locations',
+      'واتساب: 01156918664': 'WhatsApp: 01156918664',
+      '📍 فرع 6 أكتوبر:': '📍 6th of October Branch:',
+      'الحي السادس، سنتر المستقبل': 'Sixth District, Future Center',
+      '📍 فرع فيصل:': '📍 Faisal Branch:',
+      'المطبعة، شارع القناوي (كنتاكي) بعد بنك مصر': 'Al-Matbaa, El-Qenawy Street (near KFC), past Banque Misr',
+      'جميع الحقوق محفوظة © أولاد النيل للشحن والسفريات × عبدونتود': 'All rights reserved © Awlad Al-Nile Shipping & Travel × Abdontood',
+      'نافذة الحجز المباشرة': 'Instant Booking',
+      'معاينة التذكرة الإلكترونية للطباعة': 'Printable E-Ticket Preview',
+      'رقم التذكرة': 'Ticket Number',
+      'اسم المسافر': 'Passenger Name',
+      'رقم التواصل': 'Contact Number',
+      'جهة المغادرة': 'Departure Location',
+      'الوجهة': 'Destination',
+      'تاريخ السفر': 'Travel Date',
+      'عدد المقاعد': 'Number of Seats',
+      'الإجمالي': 'Total',
+      'ملاحظات إضافية': 'Additional Notes',
+      'مصر ⇄ السودان': 'Egypt ⇄ Sudan',
+      'علم مصر': 'Egypt flag',
+      'علم السودان': 'Sudan flag',
+      'مسار مصر والسودان - أولاد النيل للشحن والسفريات': 'Egypt-Sudan route - Awlad Al-Nile Shipping & Travel',
+      'رحلات الباص': 'Bus trips',
+      'نقل وتغليف الأثاث': 'Furniture transport and packing',
+      'خريطة فرع 6 أكتوبر - أولاد النيل للشحن': 'Map of 6th of October branch - Awlad Al-Nile Shipping',
+      'خريطة فرع فيصل - أولاد النيل للشحن': 'Map of Faisal branch - Awlad Al-Nile Shipping',
+      'العودة للأعلى': 'Back to top',
+      'ذهبي ملكي': 'Royal Gold',
+      'تعليمات المسافر:': 'Passenger Instructions:',
+      'التذكرة لا تُرد بعد صرفها وعند ارتجاعها خصم 50% من القيمة.': 'Tickets are non-refundable after issuance; refunds are subject to a 50% deduction.',
+      'التذكرة لا تُرد نهائياً إلا قبل القيام بـ 24 ساعة.': 'Tickets are non-refundable within 24 hours of departure.',
+      'مسموح شنطة كبيرة + شنطة ظهر وأي عفش زائد يُدفع له قيمة شحن.': 'One large suitcase and one backpack are included; extra luggage is charged separately.',
+      'عدم اصطحاب الحيوانات أو المواد المحظورة.': 'Animals and prohibited items are not allowed.',
+      'لوحة تحكم المدير': 'Admin Dashboard',
+      'قفل اللوحة': 'Lock Dashboard',
+      'أدخل الرقم السري (4 أرقام)': 'Enter the 4-digit PIN',
+      'الرقم السري غير صحيح.': 'Incorrect PIN.',
+      'دخول': 'Sign In',
+      'حجوزات التذاكر': 'Ticket Bookings',
+      'تصدير CSV (إكسل)': 'Export CSV (Excel)',
+      'تعديل أسعار مدن السودان الـ 18': 'Edit Fares for 18 Sudanese Cities',
+      'حفظ الأسعار': 'Save Prices',
+      'تعديل أسعار الشحن حسب الفئة': 'Edit Shipping Prices by Category',
+      'حفظ أسعار الشحن': 'Save Shipping Prices',
+      'تعديل نصوص الصفحة الرئيسية والمقالات': 'Edit Homepage and Article Text',
+      'استعادة النصوص': 'Reset Text',
+      'حفظ المحتوى': 'Save Content',
+      'العنوان الرئيسي': 'Main Heading',
+      'واتساب (بدون صفر البداية)': 'WhatsApp (without leading zero)',
+      'نبذة الصفحة الرئيسية': 'Homepage Description',
+      'تعديل شريط الأخبار المتحرك': 'Edit Scrolling Announcement',
+      'حفظ الشريط': 'Save Announcement',
+      'ألوان الصفحة والخط (8 ألوان ملكية داكنة)': 'Page and Font Colors (8 Dark Royal Themes)',
+      'استعادة الشحن': 'Reset Shipping',
+      'إدخال البيانات وإصدار رقم مرجعي فوري مع إشعار واتساب.': 'Enter details to receive an immediate reference number and WhatsApp notification.',
+      'تدقيق التغليف والموافقات الأمنية عبر أرقين وأشكيت أو الطيران.': 'Check packing and security approvals via Arqin, Ashkeit, or air travel.',
+      'استلام آمن في السودان عبر الوكيل الرسمي عبدونتود.': 'Secure delivery in Sudan through the official agent, Abdontood.',
+      '🍳 أجهزة المطبخ والشاشات': '🍳 Kitchen Appliances and TVs',
+      '🧊 ثلاجات وغسالات': '🧊 Refrigerators and Washing Machines',
+      '❄️ تكييف ومراوح وأجهزة منزلية': '❄️ Air Conditioners, Fans and Home Appliances',
+      '🛋️ غرف وأثاث': '🛋️ Rooms and Furniture',
+      '🛏️ مراتب وسجاد': '🛏️ Mattresses and Rugs',
+      '📦 شنط وبراميل وكراتين': '📦 Bags, Barrels and Boxes',
+      'بوتجاز 5 عيون': '5-Burner Gas Cooker',
+      'بوتجاز مسطح': 'Built-in Gas Hob',
+      'فرن كهربائي': 'Electric Oven',
+      'ميكروويف': 'Microwave',
+      'شاشة 43 بوصة': '43-inch TV',
+      'شاشة 55 بوصة': '55-inch TV',
+      'ثلاجة 10 قدم': '10 cu. ft. Refrigerator',
+      'ثلاجة 14 قدم': '14 cu. ft. Refrigerator',
+      'ديب فريزر': 'Chest Freezer',
+      'غسالة 8 كيلو': '8 kg Washing Machine',
+      'غسالة 12 كيلو': '12 kg Washing Machine',
+      'غسالة حوض واحد': 'Single-Tub Washing Machine',
+      'مكيف صحراوي': 'Evaporative Cooler',
+      'مكيف أسبلت': 'Split Air Conditioner',
+      'مروحة سقف': 'Ceiling Fan',
+      'مروحة استاند': 'Stand Fan',
+      'كولر': 'Water Cooler',
+      'سخان': 'Water Heater',
+      'غرفة كبيرة': 'Large Bedroom Set',
+      'غرفة صغيرة': 'Small Bedroom Set',
+      'سرير دبل': 'Double Bed',
+      'جلوس دمياطي': 'Damietta Living Room Set',
+      'سفرة 8 كراسي': 'Dining Set with 8 Chairs',
+      'جزامة': 'Shoe Cabinet',
+      'مرتبة مقاس 160': '160 cm Mattress',
+      'مرتبة مقاس 120': '120 cm Mattress',
+      'مرتبة مقاس 100': '100 cm Mattress',
+      'سجادة كبيرة': 'Large Rug',
+      'سجادة وسط': 'Medium Rug',
+      'سجادة صغيرة': 'Small Rug',
+      'شنطة كبيرة': 'Large Suitcase',
+      'شنطة صغيرة': 'Small Suitcase',
+      'برميل كبير': 'Large Barrel',
+      'برميل صغير': 'Small Barrel',
+      'كرتونة فيومي': 'Fayoumi Box',
+      'عجلة': 'Bicycle',
+      'رحلات منتظمة': 'Regular Trips',
+      'عبدونتود': 'Abdontood',
+      'وصول الطرود في 7–10 أيام': 'Parcel Delivery in 7–10 Days',
+      '18 مدينة وولاية سودانية': '18 Sudanese Cities and States',
+      '24–36 ساعة': '24–36 hours',
+      '36–48 ساعة': '36–48 hours',
+      '30–40 ساعة': '30–40 hours',
+      '20–30 ساعة': '20–30 hours',
+      '22–32 ساعة': '22–32 hours',
+      '32–44 ساعة': '32–44 hours',
+      '34–46 ساعة': '34–46 hours',
+      '38–50 ساعة': '38–50 hours',
+      '35–48 ساعة': '35–48 hours',
+      '40–55 ساعة': '40–55 hours',
+      '14–22 ساعة': '14–22 hours',
+      '16–24 ساعة': '16–24 hours',
+      '48–72 ساعة': '48–72 hours',
+      '50–72 ساعة': '50–72 hours',
+      'الشحن التجاري مع عبدونتود': 'Commercial Shipping with Abdontood',
+      'مسارات تنسيق مباشرة وفحص للتغليف والبيانات قبل التحرك بالتعاون مع عبدونتود.': 'Directly coordinated routes, with packaging and shipment details checked before dispatch in partnership with Abdontood.',
+      'انطلاق من 6 أكتوبر وفيصل وأسوان نحو جميع ولايات السودان مع وضوح في المواعيد.': 'Departures from 6th of October, Faisal and Aswan to Sudanese states, with clear schedules.',
+      'حلول شحن تجاري للشركات والتجار بين مصر والسودان عبر الوكيل الرسمي عبدونتود من الباب إلى الباب.': 'Door-to-door commercial shipping solutions for businesses and traders between Egypt and Sudan through official agent Abdontood.',
+      'طارق عثمان': 'Tariq Osman',
+      'منى حسن': 'Mona Hassan',
+      'عمر الفاروق': 'Omar Al-Farouq',
+      'الخرطوم • تذاكر': 'Khartoum • Tickets',
+      'بورتسودان • شحن سريع': 'Port Sudan • Express Shipping',
+      'عطبرة • شحن أثاث': 'Atbara • Furniture Shipping',
+      'تنظيم ممتاز ومواعيد واضحة، وإصدار التذكرة الإلكترونية كان سريعاً جداً.': 'Excellent organization and clear schedules. The e-ticket was issued very quickly.',
+      'وصلت الطرود بتغليف سليم وبدون أي تلف بالتنسيق مع مكتب عبدونتود.': 'The parcels arrived safely packed and undamaged, coordinated through the Abdontood office.',
+      'فريق احترافي من المعاينة في 6 أكتوبر حتى التسليم في السودان.': 'A professional team from the assessment in 6th of October through delivery in Sudan.',
+      'أولاد النيل للشحن والسفريات × عبدونتود للخدمات اللوجستية والنقل المشترك': 'Awlad Al-Nile Shipping & Travel × Abdontood Logistics and Shared Transport',
+      'رحلات منتظمة إلى 18 مدينة سودانية من 6 أكتوبر وفيصل وأسوان': 'Regular trips to 18 Sudanese cities from 6th of October, Faisal and Aswan',
+      'الشحن السريع بالباص: من 7 إلى 10 أيام بحسب مدة التخليص': 'Express bus shipping: 7 to 10 days, depending on clearance time',
+      'ارتجاع التذكرة: خصم 50% وفق الشروط ولا تُرد إلا قبل القيام بـ 24 ساعة': 'Ticket refunds: 50% deduction under the policy; no refunds within 24 hours of departure',
+      'واتساب (01156918664)': 'WhatsApp (01156918664)',
+      'عبدونتود للخدمات اللوجستية والنقل المشترك': 'Abdontood Logistics and Shared Transport',
+      'مقاعد مريحة ومواعيد واضحة من القاهرة وأسوان.': 'Comfortable seats and clear schedules from Cairo and Aswan.',
+      'فحص وتوثيق للطرود مع وصول خلال 7–10 أيام.': 'Parcel inspection and documentation, with delivery in 7–10 days.',
+      'معاينة منزلية وتغليف واقٍ من الباب إلى الباب.': 'In-home assessment and protective packing with door-to-door service.',
+      'اختر الخدمة لإتمام الطلب وإرساله مباشرة إلى واتساب 01156918664.': 'Choose a service to complete your request and send it directly via WhatsApp to 01156918664.',
+      'أسعار الشحن': 'Shipping Prices',
+      'أولاد النيل × عبدونتود': 'Awlad Al-Nile × Abdontood',
+      '📦 تتبع الشحنة ↗': '📦 Track Shipment ↗',
+      'أولاد النيل للشحن والسفريات': 'Awlad Al-Nile Shipping & Travel',
+      'أولاد النيل للشحن والسفريات × عبدونتود': 'Awlad Al-Nile Shipping & Travel × Abdontood',
+      'الوكيل الرسمي:': 'Official Agent:',
+      'عدم اصطحاب الحيوانات والمواد المحظورة، والشركة غير مسؤولة عن الشنط في المعابر.': 'Animals and prohibited items are not allowed. The company is not responsible for luggage at border crossings.',
+      '6 أكتوبر: الحي السادس، سنتر المستقبل | فيصل: المطبعة، شارع القناوي (كنتاكي) بعد بنك مصر': '6th of October: Sixth District, Future Center | Faisal: Al-Matbaa, El-Qenawy Street (near KFC), past Banque Misr',
+      'حجوزات التذاكر (': 'Ticket Bookings (',
+      '📥 تصدير CSV (إكسل)': '📥 Export CSV (Excel)',
+      'الاسم': 'Name',
+      'إجراء': 'Action',
+      'Cairo (عصري واضح)': 'Cairo (Modern and Clear)',
+      'Amiri (كلاسيكي ملكي)': 'Amiri (Classic)',
+      'System UI (افتراضي النظام)': 'System UI (System Default)'
     };
 
-    const STATIC_TEXT_AR = Object.fromEntries(
-      Object.entries(STATIC_TEXT_EN).map(([ar, en]) => [en, ar])
-    );
+    const originalTextNodes = new WeakMap();
+
+    function localizedText(value) {
+      return currentLang === 'en' ? (STATIC_TEXT_EN[value] || value) : value;
+    }
 
     function translateStaticText(lang) {
-      const map = lang === 'en' ? STATIC_TEXT_EN : STATIC_TEXT_AR;
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          return node.parentElement && node.parentElement.closest('script, style, textarea')
+            ? NodeFilter.FILTER_REJECT
+            : NodeFilter.FILTER_ACCEPT;
+        }
+      });
       const nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
       nodes.forEach(node => {
-        const raw = node.textContent;
+        if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.textContent);
+        const raw = originalTextNodes.get(node);
         const trimmed = raw.trim();
-        if (map[trimmed]) {
+        const key = trimmed.replace(/\s+/g, ' ');
+        if (lang === 'en' && Object.prototype.hasOwnProperty.call(STATIC_TEXT_EN, key)) {
           const leading = raw.slice(0, raw.indexOf(trimmed));
           const trailing = raw.slice(raw.indexOf(trimmed) + trimmed.length);
-          node.textContent = `${leading}${map[trimmed]}${trailing}`;
+          node.textContent = `${leading}${STATIC_TEXT_EN[key]}${trailing}`;
+        } else {
+          node.textContent = raw;
         }
       });
     }
 
+    const originalPlaceholders = new WeakMap();
     function translatePlaceholders(lang) {
       const placeholders = lang === 'en' ? {
         'الاسم الثلاثي': 'Full name',
@@ -1954,7 +2217,10 @@
         'مثال: أحمد محمود': 'Example: Ahmed Mahmoud',
         'بورتسودان • شحن سريع': 'Port Sudan • Express shipping',
         'اكتب تجربتك مع الحجز أو الشحن...': 'Share your booking or shipping experience...',
-        '🔍 ابحث عن غرض (ثلاجة، غرفة، شاشة...)': '🔍 Search item (fridge, room, TV...)'
+        '🔍 ابحث عن غرض (ثلاجة، غرفة، شاشة...)': '🔍 Search item (fridge, room, TV...)',
+        'مثال: غرفة نوم كاملة + ثلاجة 14 قدم إلى بورتسودان...': 'Example: complete bedroom set + 14 cu. ft. refrigerator to Port Sudan...',
+        'عنوان المعاينة بالتفصيل...': 'Detailed assessment address...',
+        'افصل بين كل عبارة بعلامة |': 'Separate each announcement with a |'
       } : {
         'Full name': 'الاسم الثلاثي',
         'Search for a city...': 'اكتب اسم المدينة...',
@@ -1967,7 +2233,26 @@
         '🔍 Search item (fridge, room, TV...)': '🔍 ابحث عن غرض (ثلاجة، غرفة، شاشة...)'
       };
       document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
-        if (placeholders[el.placeholder]) el.placeholder = placeholders[el.placeholder];
+        if (!originalPlaceholders.has(el)) originalPlaceholders.set(el, el.placeholder);
+        const original = originalPlaceholders.get(el);
+        el.placeholder = lang === 'en' ? (placeholders[original] || original) : original;
+      });
+    }
+
+    const originalAttributes = new WeakMap();
+    function translateStaticAttributes(lang) {
+      document.querySelectorAll('[alt], [title], [aria-label]').forEach(el => {
+        let originals = originalAttributes.get(el);
+        if (!originals) {
+          originals = {};
+          originalAttributes.set(el, originals);
+        }
+        ['alt', 'title', 'aria-label'].forEach(attribute => {
+          if (!el.hasAttribute(attribute)) return;
+          if (!(attribute in originals)) originals[attribute] = el.getAttribute(attribute);
+          const original = originals[attribute];
+          el.setAttribute(attribute, lang === 'en' ? (STATIC_TEXT_EN[original] || original) : original);
+        });
       });
     }
 
@@ -1978,8 +2263,15 @@
       document.documentElement.lang = currentLang;
       document.documentElement.dir = currentLang === 'en' ? 'ltr' : 'rtl';
       document.title = t.title;
+      document.getElementById('hero-title').innerHTML = currentLang === 'en'
+        ? 'Organized journeys and reliable shipping <span class="gold-text">with modern standards</span>'
+        : 'رحلات منظمة وشحن موثوق <span class="gold-text">بمعايير حديثة</span>';
+      document.getElementById('hero-desc').textContent = t.heroDesc;
       const langBtn = document.getElementById('lang-toggle-btn');
       if (langBtn) langBtn.textContent = t.langBtn;
+      translateStaticText(currentLang);
+      translatePlaceholders(currentLang);
+      translateStaticAttributes(currentLang);
       document.getElementById('workflow-title').textContent = t.workflowTitle;
       document.getElementById('lookup-title').textContent = t.lookupTitle;
       document.getElementById('lookup-desc').textContent = t.lookupDesc;
@@ -1991,7 +2283,17 @@
       document.getElementById('rev-rating-label').textContent = t.revRatingLabel;
       document.getElementById('rev-comment').placeholder = t.revCommentPh;
       document.getElementById('rev-submit-btn').textContent = t.revSubmitBtn;
+      const citySearch = document.getElementById('tk-city-search');
+      populateCitySelect(citySearch ? citySearch.value : '');
+      renderSudanCitiesGrid();
+      const shippingSearchInput = document.getElementById('shipping-search');
+      renderShippingCategories(shippingSearchInput ? shippingSearchInput.value : '');
+      renderArticlesGrid();
+      renderTicker();
       renderReviews();
+      activateService(activeServiceKey);
+      translateStaticText(currentLang);
+      translateStaticAttributes(currentLang);
     }
 
     function renderReviews() {
@@ -2007,11 +2309,11 @@
         return `
           <div class="glass-card p-5 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-sm font-black text-white">${escapeHtml(r.name)}</div>
+              <div class="text-sm font-black text-white">${escapeHtml(localizedText(r.name))}</div>
               <div class="text-amber-400 text-xs tracking-wider">${stars}</div>
             </div>
-            <div class="text-[11px] text-sky-300 font-bold">${escapeHtml(r.city || 'Egypt ⇄ Sudan')}</div>
-            <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(r.comment)}</p>
+            <div class="text-[11px] text-sky-300 font-bold">${escapeHtml(localizedText(r.city || 'Egypt ⇄ Sudan'))}</div>
+            <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(localizedText(r.comment))}</p>
           </div>
         `;
       }).join('');
