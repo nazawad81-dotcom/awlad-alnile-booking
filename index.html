@@ -148,6 +148,12 @@
       transition: transform 0.2s ease;
     }
 
+    .sudan-landmarks-art {
+      opacity: 0.16;
+      mask-image: linear-gradient(to top, #000 28%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, #000 28%, transparent 100%);
+    }
+
     body [class*="text-sky-"],
     body [class*="text-emerald-"] {
       color: #E2C36B !important;
@@ -298,7 +304,7 @@
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h1 class="font-sans text-xl sm:text-2xl font-black text-white leading-tight tracking-normal">
+            <h1 class="font-sans text-xl sm:text-2xl font-black gold-text leading-tight tracking-normal">
               أولاد النيل للشحن والسفريات
             </h1>
             <span class="inline-flex items-center gap-1 bg-slate-900/90 border border-slate-700/80 rounded-lg px-2 py-1" title="مصر ⇄ السودان">
@@ -358,6 +364,27 @@
 
     <!-- Clean Modern Hero with Visual Corridor Illustration -->
     <section class="relative glass-card p-8 sm:p-12 overflow-hidden">
+      <div class="sudan-landmarks-art absolute inset-x-0 bottom-0 h-32 sm:h-48 pointer-events-none" aria-hidden="true">
+        <svg class="h-full w-full" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 204 Q90 190 170 204 T340 201 Q430 185 510 201 T680 202 Q760 193 850 205 T1030 198 Q1110 188 1200 202 V240 H0Z" fill="#D4AF37"/>
+          <path d="M0 219 Q140 209 280 219 T560 217 T840 219 T1120 215 T1400 220" fill="none" stroke="#FFF9EB" stroke-width="3"/>
+          <path d="M20 207 86 76 150 207Z M95 207 172 49 249 207Z M208 207 259 104 310 207Z" fill="#D4AF37" stroke="#FFF9EB" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M86 76 102 207 M172 49 190 207 M259 104 270 207" fill="none" stroke="#6B1830" stroke-width="3" opacity=".8"/>
+          <path d="M374 202V131H400V109H422V131H445V202 M445 202V122H469V96H492V122H515V202 M515 202V131H539V109H562V131H586V202" fill="#D4AF37" stroke="#FFF9EB" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M397 202V153H421V202 M468 202V145H492V202 M538 202V153H562V202" fill="none" stroke="#6B1830" stroke-width="3"/>
+          <path d="M594 202V157H608V142H636V157H650V202 M604 202V172H614V202 M625 202V172H635V202 M642 202V172H652V202" fill="#D4AF37" stroke="#FFF9EB" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M660 202V164H670V151H680V164H690V202 M672 178H679V202" fill="#6B1830" stroke="#FFF9EB" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M584 189 Q612 177 637 187 T688 187 Q715 178 744 190" fill="none" stroke="#FFF9EB" stroke-width="4" stroke-linecap="round"/>
+          <path d="M588 198 Q618 188 643 198 T695 198 Q720 190 745 199" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
+          <path d="M653 190 Q670 178 689 190 Q676 198 653 190Z" fill="#D4AF37" stroke="#FFF9EB" stroke-width="2"/>
+          <path d="M667 187V174 M667 180 662 176 M667 180 672 176" fill="none" stroke="#FFF9EB" stroke-width="2" stroke-linecap="round"/>
+          <path d="M742 202 786 163 816 117 840 140 882 66 907 102 940 48 971 105 1003 77 1044 154 1087 202Z" fill="#6B1830" stroke="#FFF9EB" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M882 66 907 102 940 48 971 105 M971 105 1003 77 1044 154" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M1092 202V157L1105 145 1118 157V202 M1118 202V166L1134 151 1150 166V202 M1150 202V158L1165 145 1180 158V202" fill="#D4AF37" stroke="#FFF9EB" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M1103 202V173H1110V202 M1131 202V174H1138V202 M1162 202V173H1169V202" fill="none" stroke="#6B1830" stroke-width="2.5"/>
+          <path d="M1072 202 Q1110 178 1143 194 T1210 187" fill="none" stroke="#FFF9EB" stroke-width="4"/>
+        </svg>
+      </div>
       <div class="grid lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 space-y-5 text-right">
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-bold">
