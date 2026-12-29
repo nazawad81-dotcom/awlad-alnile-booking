@@ -47,6 +47,10 @@
       --page-font: #FFF9EB;
       --page-bg: #18060B;
       --accent-color: #D4AF37;
+      --card-color: #270712;
+      --field-color: #100509;
+      --heading-color: #FFF9EB;
+      --brand-title-color: #D4AF37;
     }
 
     body {
@@ -79,16 +83,16 @@
     }
 
     .glass-card {
-      background: rgba(39, 7, 18, 0.9);
+      background: color-mix(in srgb, var(--card-color) 82%, transparent);
       border: 1px solid rgba(212, 175, 55, 0.28);
       border-radius: 20px;
       backdrop-filter: blur(12px);
     }
 
     .input-luxury {
-      background: #100509;
+      background: color-mix(in srgb, var(--field-color) 78%, #000000 22%);
       border: 1px solid rgba(212, 175, 55, 0.36);
-      color: #FFF9EB;
+      color: var(--page-font);
       border-radius: 12px;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -104,17 +108,17 @@
     }
 
     .service-card-btn.active {
-      background: rgba(212, 175, 55, 0.14);
-      border-color: #D4AF37;
+      background: color-mix(in srgb, var(--accent-color) 14%, transparent);
+      border-color: var(--accent-color);
     }
 
     body.royal-theme-active .glass-card {
-      background: color-mix(in srgb, var(--page-bg) 86%, #ffffff 14%);
+      background: color-mix(in srgb, var(--card-color) 82%, transparent);
       border-color: color-mix(in srgb, var(--accent-color, #D4AF37) 34%, transparent);
     }
 
     body.royal-theme-active .input-luxury {
-      background: color-mix(in srgb, var(--page-bg) 92%, #000000 8%);
+      background: color-mix(in srgb, var(--field-color) 78%, #000000 22%);
       color: var(--page-font);
       border-color: color-mix(in srgb, var(--accent-color, #D4AF37) 38%, transparent);
     }
@@ -148,10 +152,33 @@
       transition: transform 0.2s ease;
     }
 
-    .sudan-landmarks-art {
-      opacity: 0.16;
-      mask-image: linear-gradient(to top, #000 28%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to top, #000 28%, transparent 100%);
+    .brand-title {
+      color: var(--brand-title-color);
+      -webkit-text-fill-color: var(--brand-title-color);
+    }
+
+    body.royal-theme-active h2:not(#printable-ticket):not(#printable-ticket *),
+    body.royal-theme-active h3:not(#printable-ticket):not(#printable-ticket *),
+    body.royal-theme-active h4:not(#printable-ticket):not(#printable-ticket *),
+    body.royal-theme-active h5:not(#printable-ticket):not(#printable-ticket *),
+    body.royal-theme-active h6:not(#printable-ticket):not(#printable-ticket *) {
+      color: var(--heading-color) !important;
+    }
+
+    body.royal-theme-active :where([class~="text-white"], [class*="text-slate-"], [class*="text-gray-"]):not(#printable-ticket):not(#printable-ticket *) {
+      color: var(--page-font) !important;
+    }
+
+    body.royal-theme-active [class*="bg-[#090D16]"] {
+      background-color: color-mix(in srgb, var(--card-color) 82%, transparent) !important;
+    }
+
+    body.royal-theme-active #footer-locations {
+      background-color: color-mix(in srgb, var(--page-bg) 88%, transparent) !important;
+    }
+
+    body.royal-theme-active .sudan-landmarks-background {
+      opacity: 0.22;
     }
 
     body [class*="text-sky-"],
@@ -263,6 +290,48 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
+  <div class="sudan-landmarks-background fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
+    <svg class="h-full w-full" viewBox="0 0 1800 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#D4AF37" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 355 Q190 310 380 354 T760 345 Q900 330 1030 351 M0 382 Q210 340 410 378 T805 369" stroke-width="8"/>
+        <path d="M775 346 Q865 365 926 397 Q1000 430 1090 425 Q1170 419 1250 385 M920 396 Q875 430 850 470" stroke-width="6"/>
+      </g>
+      <g fill="#D4AF37" stroke="#FFF9EB" stroke-width="5" stroke-linejoin="round">
+        <path d="M35 360 112 172 190 360Z M140 360 234 125 328 360Z M284 360 350 204 416 360Z M365 360 430 222 495 360Z"/>
+        <path d="M535 357V253H568V216H600V253H630V357 M630 357V235H666V193H702V235H736V357 M736 357V253H768V216H800V253H832V357"/>
+        <path d="M942 354V254H960V224H976V254H994V354 M1002 354V236H1020V208H1038V236H1056V354 M1064 354V254H1082V224H1100V254H1118V354"/>
+        <path d="M1515 355 1565 301 1604 238 1635 263 1682 178 1710 211 1744 145 1774 207 1800 190V355Z"/>
+        <path d="M1285 356V302Q1320 276 1355 302V356 M1368 356V289Q1403 260 1438 289V356 M1450 356V311Q1482 286 1514 311V356"/>
+      </g>
+      <g fill="none" stroke="#6B1830" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M112 172 134 360 M234 125 255 360 M350 204 370 360 M430 222 449 360"/>
+        <path d="M570 357V282H601V357 M666 357V267H702V357 M768 357V282H799V357"/>
+        <path d="M960 354V283H977V354 M1020 354V266H1038V354 M1082 354V283H1100V354"/>
+        <path d="M1598 240 1634 263 1682 178 1710 211 1744 145 1774 207"/>
+        <path d="M1311 356V315H1331V356 M1394 356V304H1413V356 M1475 356V321H1492V356"/>
+      </g>
+      <g fill="#D4AF37">
+        <path d="M874 419Q902 395 930 419Q905 437 874 419Z"/>
+        <path d="M885 416V392M885 403 875 395M885 403 895 395" fill="none" stroke="#FFF9EB" stroke-width="4" stroke-linecap="round"/>
+        <path d="M1158 418Q1186 394 1214 418Q1189 436 1158 418Z"/>
+      </g>
+      <g fill="none" stroke="#FFF9EB" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M850 454Q925 425 995 451T1140 450Q1212 425 1285 451T1435 448" stroke-width="5"/>
+        <path d="M1000 441V369L1032 337 1064 369V441M1065 441V379L1096 350 1127 379V441" stroke-width="4"/>
+        <path d="M1040 441V397H1060V441M1090 441V401H1110V441" stroke-width="4"/>
+        <path d="M1544 395H1764M1570 395V352M1736 395V352M1570 360 1652 394 1736 360M1570 360 1652 338 1736 360" stroke-width="5"/>
+      </g>
+      <g fill="#D4AF37" stroke="#FFF9EB" stroke-width="4" stroke-linejoin="round">
+        <path d="M1550 425V387H1582V425 M1582 425V373H1616V425 M1616 425V391H1648V425 M1648 425V379H1680V425 M1680 425V391H1712V425 M1712 425V372H1746V425"/>
+        <path d="M570 440V398H598V440M598 440V384H626V440M626 440V398H654V440"/>
+      </g>
+      <g fill="none" stroke="#FFF9EB" stroke-width="5" stroke-linecap="round">
+        <path d="M0 478Q175 444 350 477T700 475Q870 445 1040 479T1390 475Q1570 446 1800 478"/>
+        <path d="M0 526Q200 496 400 525T800 523Q1000 495 1200 526T1600 524T2000 526"/>
+      </g>
+    </svg>
+  </div>
+
   <!-- Toast notification -->
   <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] hidden px-5 py-3 rounded-xl bg-slate-900 border border-sky-400 text-sky-200 shadow-2xl text-sm font-bold items-center gap-2 no-print">
     <span id="toast-icon">✔</span>
@@ -270,7 +339,7 @@
   </div>
 
   <!-- Editable announcement ticker -->
-  <div class="bg-sky-500/10 text-sky-200 py-2 border-b border-sky-400/20 ticker-wrap font-semibold text-xs sm:text-sm no-print">
+  <div class="relative z-10 bg-sky-500/10 text-sky-200 py-2 border-b border-sky-400/20 ticker-wrap font-semibold text-xs sm:text-sm no-print">
     <div id="ticker-track" class="ticker-content"></div>
   </div>
 
@@ -304,7 +373,7 @@
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h1 class="font-sans text-xl sm:text-2xl font-black gold-text leading-tight tracking-normal">
+            <h1 class="brand-title font-sans text-xl sm:text-2xl font-black leading-tight tracking-normal">
               أولاد النيل للشحن والسفريات
             </h1>
             <span class="inline-flex items-center gap-1 bg-slate-900/90 border border-slate-700/80 rounded-lg px-2 py-1" title="مصر ⇄ السودان">
@@ -360,31 +429,10 @@
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 space-y-16 no-print">
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 space-y-16 no-print">
 
     <!-- Clean Modern Hero with Visual Corridor Illustration -->
     <section class="relative glass-card p-8 sm:p-12 overflow-hidden">
-      <div class="sudan-landmarks-art absolute inset-x-0 bottom-0 h-32 sm:h-48 pointer-events-none" aria-hidden="true">
-        <svg class="h-full w-full" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0 204 Q90 190 170 204 T340 201 Q430 185 510 201 T680 202 Q760 193 850 205 T1030 198 Q1110 188 1200 202 V240 H0Z" fill="#D4AF37"/>
-          <path d="M0 219 Q140 209 280 219 T560 217 T840 219 T1120 215 T1400 220" fill="none" stroke="#FFF9EB" stroke-width="3"/>
-          <path d="M20 207 86 76 150 207Z M95 207 172 49 249 207Z M208 207 259 104 310 207Z" fill="#D4AF37" stroke="#FFF9EB" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M86 76 102 207 M172 49 190 207 M259 104 270 207" fill="none" stroke="#6B1830" stroke-width="3" opacity=".8"/>
-          <path d="M374 202V131H400V109H422V131H445V202 M445 202V122H469V96H492V122H515V202 M515 202V131H539V109H562V131H586V202" fill="#D4AF37" stroke="#FFF9EB" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M397 202V153H421V202 M468 202V145H492V202 M538 202V153H562V202" fill="none" stroke="#6B1830" stroke-width="3"/>
-          <path d="M594 202V157H608V142H636V157H650V202 M604 202V172H614V202 M625 202V172H635V202 M642 202V172H652V202" fill="#D4AF37" stroke="#FFF9EB" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M660 202V164H670V151H680V164H690V202 M672 178H679V202" fill="#6B1830" stroke="#FFF9EB" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M584 189 Q612 177 637 187 T688 187 Q715 178 744 190" fill="none" stroke="#FFF9EB" stroke-width="4" stroke-linecap="round"/>
-          <path d="M588 198 Q618 188 643 198 T695 198 Q720 190 745 199" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
-          <path d="M653 190 Q670 178 689 190 Q676 198 653 190Z" fill="#D4AF37" stroke="#FFF9EB" stroke-width="2"/>
-          <path d="M667 187V174 M667 180 662 176 M667 180 672 176" fill="none" stroke="#FFF9EB" stroke-width="2" stroke-linecap="round"/>
-          <path d="M742 202 786 163 816 117 840 140 882 66 907 102 940 48 971 105 1003 77 1044 154 1087 202Z" fill="#6B1830" stroke="#FFF9EB" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M882 66 907 102 940 48 971 105 M971 105 1003 77 1044 154" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M1092 202V157L1105 145 1118 157V202 M1118 202V166L1134 151 1150 166V202 M1150 202V158L1165 145 1180 158V202" fill="#D4AF37" stroke="#FFF9EB" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M1103 202V173H1110V202 M1131 202V174H1138V202 M1162 202V173H1169V202" fill="none" stroke="#6B1830" stroke-width="2.5"/>
-          <path d="M1072 202 Q1110 178 1143 194 T1210 187" fill="none" stroke="#FFF9EB" stroke-width="4"/>
-        </svg>
-      </div>
       <div class="grid lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 space-y-5 text-right">
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-bold">
@@ -649,6 +697,7 @@
             </div>
             <div class="sm:col-span-2 lg:col-span-3">
               <button type="submit" class="gold-btn px-7 py-3 text-sm">إرسال طلب الشحن السريع للواتساب</button>
+              <p class="text-[11px] text-slate-400 mt-2">بعد تأكيد استلام الشحنة، ينشئ المدير رابط تتبع خاصًا بها ويرسله للعميل؛ وتظهر تحديثاته تلقائيًا على الرابط.</p>
             </div>
           </form>
 
@@ -871,7 +920,7 @@
   </main>
 
   <!-- Footer -->
-  <footer id="footer-locations" class="bg-[#060911] border-t border-slate-800 py-10 px-4 text-xs text-slate-300 space-y-6 no-print">
+  <footer id="footer-locations" class="relative z-10 bg-[#060911] border-t border-slate-800 py-10 px-4 text-xs text-slate-300 space-y-6 no-print">
     <div class="max-w-7xl mx-auto space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
@@ -1061,6 +1110,13 @@
       </div>
 
       <div id="admin-dashboard" class="hidden p-6 space-y-8">
+        <div class="glass-card p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h4 class="font-extrabold text-white">إدارة وتتبع شحنات العملاء</h4>
+            <p class="text-xs text-slate-300 mt-1">أنشئ رابطًا مستقلًا لكل عميل وحدّث بيانات الطرود ومراحل الشحن من لوحة التتبع المشتركة.</p>
+          </div>
+          <a href="https://nazawad81-dotcom.github.io/awlad-elnile-tracking/?admin=1" target="_blank" rel="noopener noreferrer" class="gold-btn px-4 py-2.5 text-xs">فتح إدارة الشحنات ↗</a>
+        </div>
         <div class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="text-lg font-extrabold text-sky-300">حجوزات التذاكر (<span id="admin-bookings-count">0</span>)</h4>
@@ -1141,7 +1197,7 @@
 
         <div class="space-y-4 pt-4 border-t border-slate-800">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-lg font-extrabold text-sky-300">ألوان الصفحة والخط (8 ألوان ملكية داكنة)</h4>
+            <h4 class="text-lg font-extrabold text-sky-300">ألوان الخلفية والخانات والخطوط</h4>
             <div class="flex gap-2">
               <button id="reset-theme-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-700 text-slate-200">استعادة الافتراضي</button>
               <button id="save-theme-btn" type="button" class="gold-btn px-5 py-2 text-xs">تطبيق المظهر</button>
@@ -1150,17 +1206,34 @@
 
           <div id="royal-themes-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
 
-          <div class="grid sm:grid-cols-3 gap-3">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="bg-[#090D16] border border-slate-800 rounded-xl p-3 flex items-center justify-between">
               <span class="text-xs font-bold text-slate-200">لون الخلفية</span>
               <input id="theme-bg-color" type="color" value="#18060B" class="w-11 h-8 rounded bg-transparent cursor-pointer" />
             </div>
             <div class="bg-[#090D16] border border-slate-800 rounded-xl p-3 flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-200">لون الخط</span>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="setFontColorPreset('#D4AF37')" title="ذهبي ملكي" class="w-6 h-6 rounded-full border border-amber-200/60 bg-amber-500"></button>
-                <input id="theme-font-color" type="color" value="#FFF9EB" class="w-11 h-8 rounded bg-transparent cursor-pointer" />
-              </div>
+              <span class="text-xs font-bold text-slate-200">لون النصوص العامة</span>
+              <input id="theme-font-color" type="color" value="#FFF9EB" class="w-11 h-8 rounded bg-transparent cursor-pointer" aria-label="لون النصوص العامة" />
+            </div>
+            <div class="bg-[#090D16] border border-slate-800 rounded-xl p-3 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-200">لون العناوين</span>
+              <input id="theme-heading-color" type="color" value="#FFF9EB" class="w-11 h-8 rounded bg-transparent cursor-pointer" aria-label="لون العناوين" />
+            </div>
+            <div class="bg-[#090D16] border border-slate-800 rounded-xl p-3 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-200">اسم الشركة أعلى الصفحة</span>
+              <input id="theme-brand-color" type="color" value="#D4AF37" class="w-11 h-8 rounded bg-transparent cursor-pointer" aria-label="لون اسم الشركة في الترويسة" />
+            </div>
+            <div class="bg-[#090D16] border border-slate-800 rounded-xl p-3 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-200">لون التمييز والأزرار</span>
+              <input id="theme-accent-color" type="color" value="#D4AF37" class="w-11 h-8 rounded bg-transparent cursor-pointer" aria-label="لون التمييز والأزرار" />
+            </div>
+            <div class="bg-[#090D16] border border-slate-800 rounded-xl p-3 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-200">لون الخانات والبطاقات</span>
+              <input id="theme-card-color" type="color" value="#270712" class="w-11 h-8 rounded bg-transparent cursor-pointer" aria-label="لون البطاقات والخانات" />
+            </div>
+            <div class="bg-[#090D16] border border-slate-800 rounded-xl p-3 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-200">خلفية حقول الإدخال</span>
+              <input id="theme-field-color" type="color" value="#100509" class="w-11 h-8 rounded bg-transparent cursor-pointer" aria-label="لون خلفية حقول الإدخال" />
             </div>
             <div class="bg-[#090D16] border border-slate-800 rounded-xl p-3 space-y-1">
               <label for="theme-font-family" class="block text-[11px] font-bold text-slate-300">نوع الخط</label>
@@ -2274,16 +2347,26 @@
     });
 
     function applyThemeConfig(cfg) {
+      const readColor = (value, fallback) => /^#[0-9a-f]{6}$/i.test(value || '') ? value : fallback;
+      const validFontFamilies = ["'Cairo', sans-serif", "'Amiri', serif", "system-ui, sans-serif"];
       const safe = {
         id: cfg.id || 'custom',
-        bg: cfg.bg || '#18060B',
-        font: cfg.font || '#FFF9EB',
-        accent: cfg.accent || '#D4AF37',
-        fontFamily: cfg.fontFamily || "'Cairo', sans-serif"
+        bg: readColor(cfg.bg, '#18060B'),
+        font: readColor(cfg.font, '#FFF9EB'),
+        accent: readColor(cfg.accent, '#D4AF37'),
+        card: readColor(cfg.card, '#270712'),
+        field: readColor(cfg.field, '#100509'),
+        heading: readColor(cfg.heading, '#FFF9EB'),
+        brand: readColor(cfg.brand, '#D4AF37'),
+        fontFamily: validFontFamilies.includes(cfg.fontFamily) ? cfg.fontFamily : "'Cairo', sans-serif"
       };
       document.documentElement.style.setProperty('--page-bg', safe.bg);
       document.documentElement.style.setProperty('--page-font', safe.font);
       document.documentElement.style.setProperty('--accent-color', safe.accent);
+      document.documentElement.style.setProperty('--card-color', safe.card);
+      document.documentElement.style.setProperty('--field-color', safe.field);
+      document.documentElement.style.setProperty('--heading-color', safe.heading);
+      document.documentElement.style.setProperty('--brand-title-color', safe.brand);
       document.body.classList.add('royal-theme-active');
       document.body.style.backgroundColor = safe.bg;
       document.body.style.color = safe.font;
@@ -2292,6 +2375,37 @@
         `radial-gradient(ellipse 80% 45% at 50% -10%, ${safe.accent}2b, transparent 65%),` +
         `radial-gradient(ellipse 50% 35% at 90% 25%, #8018302e, transparent 60%)`;
       localStorage.setItem('an_theme_cfg_v1', JSON.stringify(safe));
+    }
+
+    function syncThemeInputs(cfg) {
+      const readColor = (value, fallback) => /^#[0-9a-f]{6}$/i.test(value || '') ? value : fallback;
+      const values = {
+        'theme-bg-color': readColor(cfg.bg, '#18060B'),
+        'theme-font-color': readColor(cfg.font, '#FFF9EB'),
+        'theme-accent-color': readColor(cfg.accent, '#D4AF37'),
+        'theme-card-color': readColor(cfg.card, '#270712'),
+        'theme-field-color': readColor(cfg.field, '#100509'),
+        'theme-heading-color': readColor(cfg.heading, '#FFF9EB'),
+        'theme-brand-color': readColor(cfg.brand, '#D4AF37')
+      };
+      Object.entries(values).forEach(([id, value]) => {
+        document.getElementById(id).value = value;
+      });
+      document.getElementById('theme-font-family').value = cfg.fontFamily || "'Cairo', sans-serif";
+    }
+
+    function readThemeInputs(id = 'custom') {
+      return {
+        id,
+        bg: document.getElementById('theme-bg-color').value,
+        font: document.getElementById('theme-font-color').value,
+        accent: document.getElementById('theme-accent-color').value,
+        card: document.getElementById('theme-card-color').value,
+        field: document.getElementById('theme-field-color').value,
+        heading: document.getElementById('theme-heading-color').value,
+        brand: document.getElementById('theme-brand-color').value,
+        fontFamily: document.getElementById('theme-font-family').value
+      };
     }
 
     function renderRoyalThemesGrid() {
@@ -2315,53 +2429,49 @@
       const preset = ROYAL_DARK_THEMES.find(t => t.id === themeId);
       if (!preset) return;
       const fontFamily = document.getElementById('theme-font-family').value || "'Cairo', sans-serif";
-      document.getElementById('theme-bg-color').value = preset.bg;
-      document.getElementById('theme-font-color').value = preset.font;
-      applyThemeConfig({ ...preset, fontFamily });
+      const selectedTheme = {
+        ...readThemeInputs(preset.id),
+        ...preset,
+        card: preset.bg,
+        field: preset.bg,
+        heading: preset.font,
+        brand: preset.accent,
+        fontFamily
+      };
+      syncThemeInputs(selectedTheme);
+      applyThemeConfig(selectedTheme);
       renderRoyalThemesGrid();
       showToast(`تم تطبيق مظهر: ${preset.name}`);
     }
 
     function setFontColorPreset(hexColor) {
-      const fontInput = document.getElementById('theme-font-color');
-      if (fontInput) fontInput.value = hexColor;
-      const bg = document.getElementById('theme-bg-color').value;
-      const fontFamily = document.getElementById('theme-font-family').value;
-      const saved = safeLoadJSON('an_theme_cfg_v1', null) || {};
-      applyThemeConfig({
-        id: saved.id || 'custom-gold-font',
-        bg,
-        font: hexColor,
-        accent: '#D4AF37',
-        fontFamily
-      });
+      document.getElementById('theme-font-color').value = hexColor;
+      applyThemeConfig(readThemeInputs());
       showToast('تم تطبيق الخط الذهبي');
     }
 
     document.getElementById('save-theme-btn').addEventListener('click', () => {
-      const bg = document.getElementById('theme-bg-color').value;
-      const font = document.getElementById('theme-font-color').value;
-      const fontFamily = document.getElementById('theme-font-family').value;
-      const matched = ROYAL_DARK_THEMES.find(t => t.bg.toLowerCase() === bg.toLowerCase());
-      applyThemeConfig({
-        id: matched ? matched.id : 'custom',
-        bg,
-        font,
-        accent: matched ? matched.accent : '#D4AF37',
-        fontFamily
-      });
+      applyThemeConfig(readThemeInputs());
       renderRoyalThemesGrid();
-      showToast('تم حفظ وتطبيق ألوان الصفحة والخط');
+      showToast('تم حفظ وتطبيق ألوان الخلفية والخانات والخطوط');
     });
 
     document.getElementById('reset-theme-btn').addEventListener('click', () => {
       if (!confirm('هل تريد استعادة المظهر الافتراضي للصفحة؟')) return;
       localStorage.removeItem('an_theme_cfg_v1');
-      const def = { id: 'dark-burgundy', bg: '#18060B', font: '#FFF9EB', accent: '#D4AF37' };
-      document.getElementById('theme-bg-color').value = def.bg;
-      document.getElementById('theme-font-color').value = def.font;
-      document.getElementById('theme-font-family').value = "'Cairo', sans-serif";
-      applyThemeConfig({ ...def, fontFamily: "'Cairo', sans-serif" });
+      const def = {
+        id: 'dark-burgundy',
+        bg: '#18060B',
+        font: '#FFF9EB',
+        accent: '#D4AF37',
+        card: '#270712',
+        field: '#100509',
+        heading: '#FFF9EB',
+        brand: '#D4AF37',
+        fontFamily: "'Cairo', sans-serif"
+      };
+      syncThemeInputs(def);
+      applyThemeConfig(def);
       renderRoyalThemesGrid();
       showToast('تمت استعادة المظهر الافتراضي');
     });
@@ -2369,12 +2479,31 @@
     (function init() {
       const savedTheme = safeLoadJSON('an_theme_cfg_v1', null);
       if (savedTheme) {
-        document.getElementById('theme-bg-color').value = savedTheme.bg || '#18060B';
-        document.getElementById('theme-font-color').value = savedTheme.font || '#FFF9EB';
-        document.getElementById('theme-font-family').value = savedTheme.fontFamily || "'Cairo', sans-serif";
         applyThemeConfig(savedTheme);
+        syncThemeInputs({
+          bg: savedTheme.bg || '#18060B',
+          font: savedTheme.font || '#FFF9EB',
+          accent: savedTheme.accent || '#D4AF37',
+          card: savedTheme.card || '#270712',
+          field: savedTheme.field || '#100509',
+          heading: savedTheme.heading || '#FFF9EB',
+          brand: savedTheme.brand || '#D4AF37',
+          fontFamily: savedTheme.fontFamily || "'Cairo', sans-serif"
+        });
       } else {
-        applyThemeConfig({ id: 'dark-burgundy', bg: '#18060B', font: '#FFF9EB', accent: '#D4AF37', fontFamily: "'Cairo', sans-serif" });
+        const defaultTheme = {
+          id: 'dark-burgundy',
+          bg: '#18060B',
+          font: '#FFF9EB',
+          accent: '#D4AF37',
+          card: '#270712',
+          field: '#100509',
+          heading: '#FFF9EB',
+          brand: '#D4AF37',
+          fontFamily: "'Cairo', sans-serif"
+        };
+        syncThemeInputs(defaultTheme);
+        applyThemeConfig(defaultTheme);
       }
       document.getElementById('tk-date').valueAsDate = new Date();
       applyPageIllustrations();
