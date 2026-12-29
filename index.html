@@ -1424,6 +1424,13 @@
     function activateService(serviceKey) {
       activeServiceKey = SERVICE_META[serviceKey] ? serviceKey : 'tickets';
       const meta = SERVICE_META[activeServiceKey];
+      const englishMeta = {
+        tickets: { title: '🎫 Passenger Ticket Booking', pill: 'Passenger Tickets', text: 'Includes one large suitcase and a backpack, with departure and seat details.' },
+        express: { title: '📦 Express Bus Shipping', pill: '7–10 days', text: 'For parcels, goods and food items, with an optional parcel photo.' },
+        security: { title: '🛡️ Security Approvals', pill: 'Land and Air', text: 'Support for land routes (Arqin / Ashkeit) and air travel (Cairo Airport).' },
+        furniture: { title: '🛋️ Furniture Shipping, Dismantling & Packing', pill: 'Door to Door', text: 'Complete service from your home in Egypt to Sudan in coordination with Abdontood.' }
+      };
+      const displayedMeta = currentLang === 'en' ? englishMeta[activeServiceKey] : meta;
 
       document.querySelectorAll('.service-card-btn').forEach(btn => {
         const isActive = btn.dataset.service === activeServiceKey;
@@ -1431,8 +1438,8 @@
         btn.setAttribute('aria-pressed', String(isActive));
       });
 
-      document.getElementById('service-banner-text').textContent = meta.text;
-      document.getElementById('service-banner-pill').textContent = meta.pill;
+      document.getElementById('service-banner-text').textContent = displayedMeta.text;
+      document.getElementById('service-banner-pill').textContent = displayedMeta.pill;
 
       document.querySelectorAll('.service-panel').forEach(panel => {
         panel.classList.toggle('hidden', panel.id !== `panel-${activeServiceKey}`);
@@ -1451,7 +1458,13 @@
       const modal = document.getElementById('booking-modal');
       const body = document.getElementById('booking-modal-body');
       const panel = document.getElementById(`panel-${activeServiceKey}`);
-      document.getElementById('booking-modal-title').textContent = meta.title;
+      const englishTitles = {
+        tickets: '🎫 Passenger Ticket Booking',
+        express: '📦 Express Bus Shipping',
+        security: '🛡️ Security Approvals',
+        furniture: '🛋️ Furniture Shipping & Packing'
+      };
+      document.getElementById('booking-modal-title').textContent = currentLang === 'en' ? englishTitles[activeServiceKey] : meta.title;
       body.appendChild(panel);
       modal.classList.remove('hidden');
     }
@@ -1798,7 +1811,9 @@
         revCityLabel: 'المدينة / الخدمة',
         revRatingLabel: 'التقييم',
         revCommentPh: 'اكتب تجربتك مع الحجز أو الشحن...',
-        revSubmitBtn: 'إضافة التقييم'
+        revSubmitBtn: 'إضافة التقييم',
+        heroTitle: 'رحلات منظمة وشحن موثوق بمعايير حديثة',
+        heroDesc: 'بالتضامن مع الوكيل الرسمي في السودان شركة عبدونتود للخدمات اللوجستية والنقل المشترك: حجز تذاكر السفر، شحن سريع بالباص (7 إلى 10 أيام بحسب مدة التخليص)، إنهاء الموافقات الأمنية، وفك وتغليف ونقل الأثاث من الباب إلى الباب.'
       },
       en: {
         title: 'Awlad Al-Nile Shipping & Travel × Abdontood | Booking & Cargo',
@@ -1813,9 +1828,148 @@
         revCityLabel: 'City / Service',
         revRatingLabel: 'Rating',
         revCommentPh: 'Share your booking or shipping experience...',
-        revSubmitBtn: 'Submit Review'
+        revSubmitBtn: 'Submit Review',
+        heroTitle: 'Organized journeys and reliable shipping with modern standards',
+        heroDesc: 'In partnership with the official Sudanese agent, Abdontood for Logistics and Shared Transport: travel ticket booking, express bus shipping (7 to 10 days depending on clearance), security approvals, and door-to-door furniture dismantling, packing and transport.'
       }
     };
+
+    const STATIC_TEXT_EN = {
+      'التذاكر': 'Tickets',
+      'الشحن السريع': 'Express Shipping',
+      'الموافقات': 'Approvals',
+      'الأثاث': 'Furniture',
+      'الأسعار': 'Prices',
+      'المقالات': 'Articles',
+      'الأسئلة الشائعة': 'FAQ',
+      'تتبع شحنتك': 'Track your shipment',
+      'تتبع شحنتك ↗': 'Track your shipment ↗',
+      'تواصل اجتماعي': 'Social',
+      'واتساب': 'WhatsApp',
+      'فيسبوك': 'Facebook',
+      'إنستغرام': 'Instagram',
+      'تتبع الشحنة': 'Track shipment',
+      'تتبع الشحنة ↗': 'Track shipment ↗',
+      'خرائط المكاتب': 'Office maps',
+      'لوحة التحكم': 'Admin Panel',
+      'مصر': 'Egypt',
+      'السودان': 'Sudan',
+      '18 مدينة سودانية': '18 Sudanese cities',
+      'رحلات منظمة وشحن موثوق': 'Organized journeys and reliable shipping',
+      'بمعايير حديثة': 'with modern standards',
+      'احجز تذكرتك الآن': 'Book your ticket now',
+      'نافذة حجز فورية': 'Instant booking',
+      '📦 تتبع شحنتك ↗': '📦 Track your shipment ↗',
+      'مدينة سودانية': 'Sudanese city',
+      'أيام شحن سريع': 'Express shipping days',
+      'مقالات • عبدونتود': 'Articles • Abdontood',
+      'اقرأ دليل الشحن والشراكة': 'Read the shipping and partnership guide',
+      'نقل ركاب منتظم': 'Regular passenger transport',
+      'طرود وشحن سريع': 'Parcels and express shipping',
+      'فك وتغليف الأثاث': 'Furniture dismantling and packing',
+      '01 • الحجز والتوثيق': '01 • Booking & Documentation',
+      '02 • الفحص والتخليص': '02 • Inspection & Clearance',
+      '03 • التسليم المعتمد': '03 • Verified Delivery',
+      'فتح في نافذة مستقلة': 'Open in a separate window',
+      '🎫 حجز التذاكر': '🎫 Ticket Booking',
+      '18 مدينة + تذكرة طباعة': '18 cities + printable ticket',
+      '📦 الشحن السريع': '📦 Express Shipping',
+      'شحن بالباص 7–10 أيام': 'Bus shipping: 7–10 days',
+      '🛡️ الموافقات الأمنية': '🛡️ Security Approvals',
+      'بر (أرقين/أشكيت) وطيران': 'Land (Arqin/ashkeit) and air',
+      '🛋️ شحن الأثاث': '🛋️ Furniture Shipping',
+      'فك وتغليف ونقل من الباب': 'Dismantling, packing and door-to-door transport',
+      'معاينة التذكرة': 'Preview Ticket',
+      'إصدار التذكرة وإرسال واتساب': 'Issue Ticket and Send via WhatsApp',
+      'الإجمالي التقديري': 'Estimated Total',
+      'ج.م': 'EGP',
+      'بحث': 'Search',
+      'تواصل سريع': 'Quick Contact',
+      'إغلاق ✕': 'Close ✕',
+      'طباعة التذكرة': 'Print Ticket',
+      'إرسال واتساب': 'Send via WhatsApp',
+      'نسخ': 'Copy',
+      'نسخ رابط الموقع للعميل': 'Copy Website Link',
+      '🔗 نسخ رابط الموقع للعميل': '🔗 Copy Website Link',
+      'قوقل ماب ↗': 'Google Maps ↗',
+      'جميع الحقوق محفوظة': 'All rights reserved',
+      'لا توجد نتائج مطابقة': 'No matching results',
+      'تغيير الصورة': 'Change Image',
+      'استفسار / حجز هذه الفئة عبر واتساب ↗': 'Enquire or book this category via WhatsApp ↗',
+      'تواصل مع واتساب': 'Contact on WhatsApp',
+      'استعادة الافتراضي': 'Restore Default',
+      'تطبيق المظهر': 'Apply Theme',
+      'لون الخلفية': 'Background Color',
+      'لون الخط': 'Text Color',
+      'نوع الخط': 'Font',
+      'الخرطوم': 'Khartoum',
+      'أم درمان': 'Omdurman',
+      'بحري': 'Bahri',
+      'بورتسودان': 'Port Sudan',
+      'مدني': 'Madani',
+      'عطبرة': 'Atbara',
+      'شندي': 'Shendi',
+      'كسلا': 'Kassala',
+      'القضارف': 'Al Gedaref',
+      'الأبيض': 'El Obeid',
+      'كوستي': 'Kosti',
+      'ربك': 'Rabak',
+      'سنار': 'Sennar',
+      'الدمازين': 'Ed Damazin',
+      'دنقلا': 'Dongola',
+      'مروي': 'Merowe',
+      'الفاشر': 'El Fasher',
+      'نيالا': 'Nyala'
+    };
+
+    const STATIC_TEXT_AR = Object.fromEntries(
+      Object.entries(STATIC_TEXT_EN).map(([ar, en]) => [en, ar])
+    );
+
+    function translateStaticText(lang) {
+      const map = lang === 'en' ? STATIC_TEXT_EN : STATIC_TEXT_AR;
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(node => {
+        const raw = node.textContent;
+        const trimmed = raw.trim();
+        if (map[trimmed]) {
+          const leading = raw.slice(0, raw.indexOf(trimmed));
+          const trailing = raw.slice(raw.indexOf(trimmed) + trimmed.length);
+          node.textContent = `${leading}${map[trimmed]}${trailing}`;
+        }
+      });
+    }
+
+    function translatePlaceholders(lang) {
+      const placeholders = lang === 'en' ? {
+        'الاسم الثلاثي': 'Full name',
+        '01xxxxxxxxx': '01xxxxxxxxx',
+        'اكتب اسم المدينة...': 'Search for a city...',
+        'أمتعة إضافية أو مرافق...': 'Extra luggage or companion...',
+        'الاسم الكامل': 'Full name',
+        'مثال: 25 كجم': 'Example: 25 kg',
+        'كما في الجواز': 'As shown on passport',
+        'مثال: أحمد محمود': 'Example: Ahmed Mahmoud',
+        'بورتسودان • شحن سريع': 'Port Sudan • Express shipping',
+        'اكتب تجربتك مع الحجز أو الشحن...': 'Share your booking or shipping experience...',
+        '🔍 ابحث عن غرض (ثلاجة، غرفة، شاشة...)': '🔍 Search item (fridge, room, TV...)'
+      } : {
+        'Full name': 'الاسم الثلاثي',
+        'Search for a city...': 'اكتب اسم المدينة...',
+        'Extra luggage or companion...': 'أمتعة إضافية أو مرافق...',
+        'Example: 25 kg': 'مثال: 25 كجم',
+        'As shown on passport': 'كما في الجواز',
+        'Example: Ahmed Mahmoud': 'مثال: أحمد محمود',
+        'Port Sudan • Express shipping': 'بورتسودان • شحن سريع',
+        'Share your booking or shipping experience...': 'اكتب تجربتك مع الحجز أو الشحن...',
+        '🔍 Search item (fridge, room, TV...)': '🔍 ابحث عن غرض (ثلاجة، غرفة، شاشة...)'
+      };
+      document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+        if (placeholders[el.placeholder]) el.placeholder = placeholders[el.placeholder];
+      });
+    }
 
     function applyLanguage(lang) {
       currentLang = lang === 'en' ? 'en' : 'ar';
